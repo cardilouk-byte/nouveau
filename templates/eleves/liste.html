@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Elèv{% endblock %}
+{% block h1 %}Jesyon elèv{% endblock %}
+{% block content %}
+<div class="card">
+  <form method="get" style="display:flex;gap:10px;margin-bottom:16px">
+    <input type="text" name="q" value="{{ q }}" placeholder="Chèche non, prenon oswa matricule...">
+    <button class="btn" type="submit">🔍 Chèche</button>
+    <a class="btn gold" href="/admin/eleves/eleve/add/">➕ Nouvo elèv</a>
+  </form>
+  <table>
+    <tr><th>Matricule</th><th>Non konplè</th><th>Sexe</th><th>Kontak paran</th><th></th></tr>
+    {% for e in eleves %}
+    <tr>
+      <td>{{ e.matricule }}</td>
+      <td><a class="link" href="{% url 'eleves:detail' e.pk %}">{{ e.nom_complet }}</a></td>
+      <td>{{ e.sexe|default:"—" }}</td>
+      <td>{{ e.parent_contact|default:"—" }}</td>
+      <td><a class="link" href="{% url 'eleves:detail' e.pk %}">Dossye →</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" style="color:#a9b2de">Pa gen elèv ki enskri pou kounye a.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ eleve.nom_complet }}{% endblock %}
+{% block h1 %}Dossye: {{ eleve.nom_complet }}{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="card">
+    <h2>🪪 Idantite</h2>
+    <p style="line-height:2;font-size:14px">
+      <b>Matricule:</b> {{ eleve.matricule }}<br>
+      <b>Non:</b> {{ eleve.nom }} {{ eleve.prenom }}<br>
+      <b>Nesans:</b> {{ eleve.date_naissance|default:"—" }} — {{ eleve.lieu_naissance|default:"—" }}<br>
+      <b>Adrès:</b> {{ eleve.adresse|default:"—" }}<br>
+      <b>Kontak paran:</b> {{ eleve.parent_contact|default:"—" }}
+    </p>
+    <a class="btn gold" href="/admin/eleves/eleve/{{ eleve.pk }}/change/">✏️ Modifye</a>
+  </div>
+  <div class="card">
+    <h2>📔 Carnet scolaire yo</h2>
+    {% for c in eleve.carnets.all %}
+      <p style="margin:10px 0">
+        <a class="link" href="{% url 'carnet:detail' c.pk %}">Carnet {{ c.annee|default:"" }}</a>
+        — <a class="link" href="{% url 'carnet:pdf' c.pk %}">🖨️ PDF</a>
+      </p>
+    {% empty %}
+      <p style="color:#a9b2de">Pa gen carnet pou elèv sa a.<br><br>
+      <a class="btn" href="/admin/carnet/carnet/add/">➕ Kreye yon carnet</a></p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

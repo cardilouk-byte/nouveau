@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Tablo bò — Smart School Archive{% endblock %}
+{% block h1 %}Tablo bò jeneral{% endblock %}
+{% block content %}
+<div class="grid c4">
+  <div class="card"><div class="num">{{ nb_eleves }}</div><div class="lbl">Elèv enskri</div></div>
+  <div class="card"><div class="num">{{ nb_carnets }}</div><div class="lbl">Carnet kreye</div></div>
+  <div class="card"><div class="num">{{ ecole.nom|default:"—" }}</div><div class="lbl">Etablisman</div></div>
+  <div class="card"><div class="num">{{ ecole.devise|default:"…" }}</div><div class="lbl">Deviz lekòl la</div></div>
+</div>
+
+<div class="grid" style="margin-top:22px;grid-template-columns:1fr 1fr">
+  <div class="card">
+    <h2>⚡ Aksyon rapid</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn" href="{% url 'eleves:liste' %}">🎓 Wè elèv yo</a>
+      <a class="btn gold" href="/admin/carnet/carnet/add/">📔 Nouvo carnet</a>
+      <a class="btn" href="/admin/">⚙️ Konfigirasyon</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>ℹ️ Estati pwojè a</h2>
+    <p style="color:#a9b2de;font-size:13.5px;line-height:1.7">
+      Modil ki aktif: <span class="ok">Tablo bò</span>, <span class="ok">Elèv</span>, <span class="ok">Carnet (3D + PDF + QR)</span>.<br>
+      Pwochen faz: peryòd, nòt, bulletin, presans, finans, IA, audit.
+    </p>
+  </div>
+</div>
+{% endblock %}

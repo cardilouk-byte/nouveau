@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Smart School Archive{% endblock %}</title>
+<style>
+  :root{
+    --nuit:#0b1230; --nuit2:#141c4d; --electrique:#3b5bff; --violet:#8b5cf6;
+    --papier:#f7f3e8; --verde:#22c55e; --rj:#ef4444; --ore:#b8860b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;
+    background:radial-gradient(1200px 600px at 10% -10%, #1d2a6e 0%, transparent 60%),
+               radial-gradient(900px 500px at 110% 10%, #4c1d95 0%, transparent 55%),
+               linear-gradient(160deg, var(--nuit) 0%, #0a0f26 100%);
+    color:#e8eaf6;
+  }
+  .layout{display:flex;min-height:100vh}
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    width:250px;flex-shrink:0;padding:22px 14px;
+    background:rgba(255,255,255,.06);backdrop-filter:blur(14px);
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .brand{font-weight:800;font-size:19px;letter-spacing:.5px;margin-bottom:6px;
+    background:linear-gradient(90deg,#7aa2ff,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand small{display:block;color:#93a0d8;font-size:11px;letter-spacing:2px}
+  .nav{margin-top:26px;display:flex;flex-direction:column;gap:4px}
+  .nav a{
+    color:#c6cdf3;text-decoration:none;padding:11px 14px;border-radius:12px;
+    font-size:14px;transition:.2s;border:1px solid transparent;
+  }
+  .nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(4px)}
+  .nav a.active{background:linear-gradient(90deg,rgba(59,91,255,.35),rgba(139,92,246,.25));
+    border-color:rgba(122,162,255,.35);color:#fff}
+  /* ===== MAIN ===== */
+  .main{flex:1;padding:30px 36px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .topbar h1{font-size:24px;font-weight:700}
+  .badge-user{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    padding:8px 16px;border-radius:999px;font-size:13px}
+  /* ===== CARDS (glassmorphism) ===== */
+  .grid{display:grid;gap:18px}
+  .grid.c4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .card{
+    background:rgba(255,255,255,.07);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(122,162,255,.4)}
+  .card .num{font-size:34px;font-weight:800;
+    background:linear-gradient(90deg,#7aa2ff,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .card .lbl{color:#a9b2de;font-size:13px;margin-top:4px;letter-spacing:.4px}
+  .card h2{font-size:16px;margin-bottom:12px}
+  .btn{
+    display:inline-block;background:linear-gradient(90deg,var(--electrique),var(--violet));
+    color:#fff;text-decoration:none;border:0;padding:10px 18px;border-radius:10px;
+    font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:0 6px 18px rgba(59,91,255,.35);
+    transition:.2s;
+  }
+  .btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+  .btn.gold{background:linear-gradient(90deg,#b8860b,#d4af37);box-shadow:0 6px 18px rgba(184,134,11,.3)}
+  .btn.danger{background:linear-gradient(90deg,#dc2626,#ef4444)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:#9fb0f0;text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+     padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+  td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+  tr:hover td{background:rgba(255,255,255,.04)}
+  input,select,textarea{
+    width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    color:#fff;padding:11px 13px;border-radius:10px;font-size:14px;margin-bottom:4px;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--electrique)}
+  label{font-size:12.5px;color:#a9b2de;display:block;margin:12px 0 5px}
+  .ok{color:var(--verde)} .ko{color:var(--rj)}
+  a.link{color:#8fb0ff;text-decoration:none} a.link:hover{text-decoration:underline}
+  footer{margin-top:34px;color:#5d6aa0;font-size:12px;text-align:center}
+  @media(max-width:820px){.sidebar{width:70px}.sidebar .brand small,.sidebar .nav a span{display:none}.main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Smart School<small>ARCHIVE</small></div>
+    <nav class="nav">
+      <a href="{% url 'core:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">📊 <span>Tablo bò</span></a>
+      <a href="{% url 'eleves:liste' %}" class="{% if request.resolver_match.url_name == 'liste' %}active{% endif %}">🎓 <span>Elèv</span></a>
+      <a href="/admin/">⚙️ <span>Administrasyon</span></a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <h1>{% block h1 %}{% endblock %}</h1>
+      <div class="badge-user">👤 {{ user.username|default:"Vizitè" }}</div>
+    </div>
+    {% block content %}{% endblock %}
+    <footer>Smart School Archive — La Bergérie c'est l'excellence plus que la qualité!</footer>
+  </main>
+</div>
+</body>
+</html>
