@@ -1,0 +1,26 @@
+{% extends "panel/base.html" %}
+{% block title %}Header{% endblock %}
+{% block h1 %}🔝 Éditeur du Header{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Logo</label><input type="file" name="logo">
+    <label>Non sit la</label><input name="nom_site" value="{{ h.nom_site }}">
+    <label>Sous-titre</label><input name="sous_titre" value="{{ h.sous_titre }}">
+    <label>Barre d'annonce</label><input name="barre_annonce" value="{{ h.barre_annonce }}">
+    <label>Meni (JSON: liste label/url)</label>
+    <textarea name="menu" rows="4" style="font-family:monospace">{{ h.menu|default:"[]"|safe|escape }}</textarea>
+    <label>Rezo sosyal (JSON)</label>
+    <textarea name="reseaux" rows="3" style="font-family:monospace">{{ h.reseaux|default:"{}"|safe|escape }}</textarea>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+      <label><input type="checkbox" name="sticky" {% if h.sticky %}checked{% endif %} style="width:auto"> Header fixe (sticky)</label>
+      <label><input type="checkbox" name="transparent" {% if h.transparent %}checked{% endif %} style="width:auto"> Transparent</label>
+      <label><input type="checkbox" name="glass" {% if h.glass %}checked{% endif %} style="width:auto"> Effet Glass</label>
+      <label><input type="checkbox" name="bouton_connexion" {% if h.bouton_connexion %}checked{% endif %} style="width:auto"> Bouton Connexion</label>
+      <label><input type="checkbox" name="bouton_inscription" {% if h.bouton_inscription %}checked{% endif %} style="width:auto"> Bouton Inscription</label>
+    </div>
+    <div style="margin-top:16px"><button class="btn" type="submit">💾 Sove header</button></div>
+  </form>
+</div>
+{% endblock %}

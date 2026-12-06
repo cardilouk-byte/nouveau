@@ -1,0 +1,19 @@
+{% extends "panel/base.html" %}
+{% block title %}Design System{% endblock %}
+{% block h1 %}🎨 Design System Manager{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <p class="chap" style="margin-bottom:12px">Design sa a aplike sou <b>tout paj</b> vitrine lan otomatikman.</p>
+  <form method="post">
+    {% csrf_token %}
+    <label>Non design</label><input name="nom" value="{{ d.nom }}">
+    <label>Konfigirasyon (JSON)</label>
+    <textarea name="config" rows="16" style="font-family:monospace">{{ d.config|safe|escape }}</textarea>
+    <p class="chap" style="margin:10px 0">
+      Kle ki disponib: couleur_primaire, couleur_secondaire, couleur_fond, couleur_texte,
+      police_titres, police_texte, taille_base, arrondi, ombre, espacement, largeur_max, mode_sombre (true/false).
+    </p>
+    <button class="btn" type="submit">💾 Sove + aplike sou tout paj</button>
+  </form>
+</div>
+{% endblock %}

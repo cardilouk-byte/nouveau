@@ -1,0 +1,19 @@
+{% extends "panel/base.html" %}
+{% block title %}Sliders{% endblock %}
+{% block h1 %}🎞️ Slider / Diaporama{% endblock %}
+{% block content %}
+<div class="card">
+  <table>
+    <tr><th>Slider</th><th>Paj</th><th>Slides</th><th>Aksyon</th></tr>
+    {% for s in sections %}
+    <tr>
+      <td>{{ s.titre|default:"(sans titre)" }}</td>
+      <td><a class="link" href="{% url 'website:builder' s.page.pk %}">{{ s.page.titre }}</a></td>
+      <td>{{ s.config.slides|length|default:0 }}</td>
+      <td><a class="btn mini" href="{% url 'website:builder' s.page.pk %}">Éditer nan builder</a></td>
+    </tr>
+    {% empty %}<tr><td colspan="4" class="chap">Pa gen slider — ajoute yon seksyon "Slider" nan yon paj nan builder la.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "panel/base.html" %}
+{% block title %}Footer{% endblock %}
+{% block h1 %}🔚 Éditeur du Footer{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <form method="post">
+    {% csrf_token %}
+    <label>Deskripsyon</label><textarea name="description" rows="3">{{ f.description }}</textarea>
+    <label>Kolòn (JSON: liste tit + liens)</label>
+    <textarea name="colonnes" rows="7" style="font-family:monospace">{{ f.colonnes|default:"[]"|safe|escape }}</textarea>
+    <label>Rezo sosyal (JSON)</label>
+    <textarea name="reseaux" rows="3" style="font-family:monospace">{{ f.reseaux|default:"{}"|safe|escape }}</textarea>
+    <label>Copyright</label><input name="copyright" value="{{ f.copyright }}">
+    <label><input type="checkbox" name="newsletter" {% if f.newsletter %}checked{% endif %} style="width:auto"> Fòm newsletter</label>
+    <div style="margin-top:16px"><button class="btn" type="submit">💾 Sove footer</button></div>
+  </form>
+</div>
+{% endblock %}

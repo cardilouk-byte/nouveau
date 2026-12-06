@@ -1,0 +1,29 @@
+{% extends "panel/base.html" %}
+{% block title %}SEO{% endblock %}
+{% block h1 %}🔍 SEO Manager{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <form method="post">
+    {% csrf_token %}
+    <label>Paj</label>
+    <select name="page">{% for p in pages %}<option value="{{ p.pk }}">{{ p.titre }} (/p/{{ p.slug }}/)</option>{% endfor %}</select>
+    <label>Meta titre (Google)</label><input name="meta_titre" placeholder="Maksimòm 60 karaktè">
+    <label>Meta description</label><textarea name="meta_description" rows="3" placeholder="Maksimòm 160 karaktè"></textarea>
+    <div style="margin-top:14px"><button class="btn" type="submit">💾 Sove SEO</button></div>
+  </form>
+</div>
+<div class="card" style="margin-top:14px">
+  <h2 style="font-size:15px;margin-bottom:10px">Estati SEO paj yo</h2>
+  <table>
+    <tr><th>Paj</th><th>Meta titre</th><th>Meta description</th><th>Statut</th></tr>
+    {% for p in pages %}
+    <tr>
+      <td>{{ p.titre }}</td>
+      <td>{{ p.meta_titre|default:"—" }}</td>
+      <td class="chap">{{ p.meta_description|default:"—" }}</td>
+      <td>{% if p.meta_titre and p.meta_description %}<span class="pil g">OK</span>{% else %}<span class="pil j">à compléter</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

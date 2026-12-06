@@ -1,0 +1,80 @@
+{% extends "panel/base.html" %}
+{% block title %}Builder — {{ page.titre }}{% endblock %}
+{% block h1 %}🛠️ Éditeur visuel — {{ page.titre }}{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+  <form method="post" action="{% url 'website:section_ajouter' page.pk %}" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;flex:1">
+    {% csrf_token %}
+    <div style="flex:1;min-width:200px">
+      <label>Ajoute yon seksyon (composant)</label>
+      <select name="type_section">{% for v, l in types %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+    </div>
+    <button class="btn green" type="submit">➕ Ajoute</button>
+  </form>
+  <form method="post" action="{% url 'website:version_creer' page.pk %}" style="display:flex;gap:10px;align-items:flex-end">
+    {% csrf_token %}
+    <div><label>Nòt vèsyon</label><input name="note" placeholder="ex: v2.0 — nouvo hero" style="min-width:180px"></div>
+    <button class="btn gold" type="submit">💾 Sove vèsyon</button>
+  </form>
+  <a class="btn" href="{% url 'website:preview' page.pk %}" target="_blank">👁️ Preview</a>
+  <a class="btn" href="{% url 'website:versions' page.pk %}">🕘 Versions</a>
+</div>
+
+{% for s in sections %}
+<div class="card" style="margin-bottom:12px;border-left:4px solid rgba(122,162,255,.5){% if not s.visible %};opacity:.5{% endif %}">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div>
+      <b>{{ s.get_type_section_display }}</b>
+      {% if s.titre %}<span class="chap">— {{ s.titre }}</span>{% endif %}
+      {% if s.animation.type %}<span class="pil b">✨ {{ s.animation.type }}</span>{% endif %}
+      {% if not s.visible %}<span class="pil r">kache</span>{% endif %}
+      <span class="chap" style="margin-left:8px">#{{ s.ordre }}</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a class="btn mini" href="{% url 'website:section_deplacer' s.pk 'haut' %}">▲</a>
+      <a class="btn mini" href="{% url 'website:section_deplacer' s.pk 'bas' %}">▼</a>
+      <a class="btn mini gold" href="" onclick="t={this.closest('.card').querySelector('.edit').classList.toggle('hidden');return false}">✏️ Modifier</a>
+      <a class="btn mini" href="{% url 'website:section_dupliquer' s.pk %}">⧉ Dupliquer</a>
+      <a class="btn mini" href="{% url 'website:section_visible' s.pk %}">{% if s.visible %}🙈 Masquer{% else %}👁️ Afiche{% endif %}</a>
+      <a class="btn mini danger" href="{% url 'website:section_supprimer' s.pk %}"
+         onclick="return confirm('Siprime seksyon sa a? (vèsyon an sove — ou ka rollback)')">🗑️</a>
+    </div>
+  </div>
+  <div class="edit hidden" style="display:none;margin-top:14px">
+    <form method="post" action="{% url 'website:section_editer' s.pk %}">
+      {% csrf_token %}
+      <label>Tit seksyon</label><input name="titre" value="{{ s.titre }}">
+      <label>Konfigirasyon (JSON — tit, sous-titre, bouton, imaj, atizana...) <code>{{ s.config|length }} kle</code></label>
+      <textarea name="config" rows="8" style="font-family:monospace">{{ s.config|default:"{}"|safe|escape }}</textarea>
+      <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+        <div><label>Animasyon (Motion Studio)</label>
+          <select name="anim_type">
+            <option value="">— Pa gen —</option>
+            {% for a in 'fade-in,slide-in,zoom-in'|split:',' %}<option value="{{ a }}" {% if s.animation.type == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+          </select>
+        </div>
+        <div><label>Durée (ms)</label><input name="anim_duree" type="number" value="{{ s.animation.duree|default:800 }}" style="width:110px"></div>
+        <div><label>Délai (ms)</label><input name="anim_delai" type="number" value="{{ s.animation.delai|default:0 }}" style="width:110px"></div>
+        <div style="display:flex;align-items:flex-end"><label><input type="checkbox" name="visible" {% if s.visible %}checked{% endif %} style="width:auto"> Vizib</label></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px">
+        <button class="btn green" type="submit">💾 Sove seksyon</button>
+        <a class="btn danger" href="{% url 'website:builder' page.pk %}">Anile</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="card"><p class="chap">Paj la vid — chwazi yon composant anlè a pou kòmanse.</p></div>
+{% endfor %}
+<style>.hidden{display:none!important}</style>
+<script>
+document.querySelectorAll('a.btn.mini.gold[href=""]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var box = a.closest('.card').querySelector('.edit');
+    box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+  });
+});
+</script>
+{% endblock %}

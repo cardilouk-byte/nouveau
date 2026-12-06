@@ -1,0 +1,27 @@
+{% extends "panel/base.html" %}
+{% block title %}Sections{% endblock %}
+{% block h1 %}🧱 Sections et composants{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:14px;max-width:420px">
+  <form method="get" style="display:flex;gap:10px;align-items:flex-end">
+    <div style="flex:1"><label>Recherche</label><input name="q" value="{{ q }}" placeholder="Tit seksyon..."></div>
+    <button class="btn" type="submit">🔍</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Tip</th><th>Tit</th><th>Paj</th><th>Ordre</th><th>Vizib</th><th>Animasyon</th><th></th></tr>
+    {% for s in sections %}
+    <tr>
+      <td>{{ s.get_type_section_display }}</td>
+      <td>{{ s.titre|default:"—" }}</td>
+      <td><a class="link" href="{% url 'website:builder' s.page.pk %}">{{ s.page.titre }}</a></td>
+      <td>#{{ s.ordre }}</td>
+      <td>{% if s.visible %}<span class="pil g">wi</span>{% else %}<span class="pil r">non</span>{% endif %}</td>
+      <td>{{ s.animation.type|default:"—" }}</td>
+      <td><a class="btn mini" href="{% url 'website:builder' s.page.pk %}">Éditer</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

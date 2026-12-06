@@ -1,0 +1,26 @@
+{% extends "panel/base.html" %}
+{% block title %}Médiathèque{% endblock %}
+{% block h1 %}🖼️ Médiathèque{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:14px;max-width:560px">
+  <form method="post" enctype="multipart/form-data" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+    {% csrf_token %}
+    <div style="flex:1;min-width:150px"><label>Tit</label><input name="titre"></div>
+    <div style="min-width:130px"><label>Tip</label>
+      <select name="type"><option value="IMAGE">Image</option><option value="VIDEO">Vidéo</option><option value="DOC">Document</option><option value="ICONE">Icône</option></select>
+    </div>
+    <div style="min-width:180px"><label>Fichye</label><input type="file" name="fichier" required></div>
+    <button class="btn" type="submit">➕ Upload</button>
+  </form>
+</div>
+<div class="grid c4">
+  {% for m in items %}
+  <div class="card">
+    {% if m.type == 'IMAGE' %}<img src="{{ m.fichier.url }}" style="width:100%;height:130px;object-fit:cover;border-radius:10px">{% endif %}
+    <b style="font-size:13.5px">{{ m.titre }}</b>
+    <p class="chap">{{ m.type }} · {{ m.cree_le|date:"d/m/Y" }}</p>
+  </div>
+  {% empty %}<div class="card"><p class="chap">Mediatek la vid.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

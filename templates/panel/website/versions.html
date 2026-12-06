@@ -1,0 +1,25 @@
+{% extends "panel/base.html" %}
+{% block title %}Versions{% endblock %}
+{% block h1 %}🕘 Historique des versions — {{ page.titre }}{% endblock %}
+{% block content %}
+<div class="card">
+  <table>
+    <tr><th>#</th><th>Nòt</th><th>Kreye</th><th>Date</th><th>Aksyon</th></tr>
+    {% for v in versions %}
+    <tr>
+      <td>#{{ v.pk }}</td>
+      <td>{{ v.note|default:"—" }}</td>
+      <td>{{ v.cree_par|default:"—" }}</td>
+      <td class="chap">{{ v.cree_le|date:"d/m/Y H:i" }}</td>
+      <td>
+        <form method="post" onsubmit="return confirm('Retounen sou vèsyon #{{ v.pk }}? Kontni aktyèl la pral ranplase.')">
+          {% csrf_token %}<input type="hidden" name="version" value="{{ v.pk }}">
+          <button class="btn mini gold" type="submit">↩️ Restore</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="chap" style="margin-top:12px">Chak gwo modifikasyon nan builder a sove yon vèsyon otomatikman.</p>
+</div>
+{% endblock %}
