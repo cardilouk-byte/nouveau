@@ -1,0 +1,10 @@
+<section style="background:var(--primaire);color:#fff;max-width:none;border-radius:var(--arrondi);margin:20px 5%">
+  <div class="grille" style="text-align:center;padding:10px 0">
+    {% for item in s.config.items %}
+      <div class="stat">
+        <div class="chiffre" style="color:var(--secondaire)">{{ item.chiffre }}</div>
+        <div style="opacity:.85">{{ item.label }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

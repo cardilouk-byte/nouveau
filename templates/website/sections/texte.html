@@ -1,0 +1,4 @@
+<section>
+  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:16px">{{ s.titre }}</h2>{% endif %}
+  <div style="line-height:1.8;max-width:820px">{{ s.config.texte|linebreaks }}</div>
+</section>

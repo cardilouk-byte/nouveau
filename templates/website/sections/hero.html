@@ -1,0 +1,14 @@
+<section class="sec-hero" style="min-height:{{ s.config.hauteur|default:'70vh' }};display:flex;align-items:center;
+  background:linear-gradient(135deg, var(--primaire), var(--secondaire));
+  {% if s.config.image_fond %}background:url('{{ s.config.image_fond }}') center/cover;{% endif %}
+  border-radius:0 0 var(--arrondi) var(--arrondi);color:#fff;max-width:none;">
+  <div style="{% if s.config.alignement == 'droite' %}margin-left:auto;text-align:right;{% elif s.config.alignement == 'centre' %}text-align:center;margin:0 auto;{% endif %}max-width:720px;padding:20px"
+       {% if s.animation.type %}style-opacity="{{ s.animation.type }}"{% endif %}>
+    <h1 style="font-size:clamp(34px,5vw,58px);line-height:1.1">{{ s.config.titre|default:s.titre }}</h1>
+    {% if s.config.sous_titre %}<p style="font-size:21px;opacity:.9;margin:14px 0 26px">{{ s.config.sous_titre }}</p>{% endif %}
+    <div style="display:flex;gap:12px;flex-wrap:wrap{% if s.config.alignement == 'centre' %};justify-content:center{% endif %}">
+      {% if s.config.bouton1_label %}<a class="btn" href="{{ s.config.bouton1_url }}">{{ s.config.bouton1_label }}</a>{% endif %}
+      {% if s.config.bouton2_label %}<a class="btn outline" style="color:#fff;border-color:#fff" href="{{ s.config.bouton2_url }}">{{ s.config.bouton2_label }}</a>{% endif %}
+    </div>
+  </div>
+</section>

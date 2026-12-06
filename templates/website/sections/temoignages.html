@@ -1,0 +1,11 @@
+<section>
+  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:22px;text-align:center">{{ s.titre }}</h2>{% endif %}
+  <div class="grille">
+    {% for t in s.config.items %}
+      <div class="carte" style="font-style:italic">
+        <p>“{{ t.texte }}”</p>
+        <p style="margin-top:12px;font-weight:700;font-style:normal">— {{ t.auteur }}{% if t.ecole %}, {{ t.ecole }}{% endif %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>

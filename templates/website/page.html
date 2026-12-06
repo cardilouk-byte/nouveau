@@ -1,0 +1,14 @@
+{% extends "website/base_public.html" %}
+{% block title %}{{ page.meta_titre|default:page.titre }} — {{ header.nom_site }}{% endblock %}
+{% block content %}
+{% if preview %}
+  <div style="background:#f59e0b;color:#111;padding:10px;text-align:center;font-weight:700">
+    👁️ Mode Preview — paj sa a poko pibliye
+  </div>
+{% endif %}
+{% for s in page.sections.all %}
+  {% if s.visible %}
+    {% include s.template_name %}
+  {% endif %}
+{% endfor %}
+{% endblock %}

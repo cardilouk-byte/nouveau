@@ -1,0 +1,12 @@
+<section>
+  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:22px;text-align:center">{{ s.titre }}</h2>{% endif %}
+  <div class="grille">
+    {% for item in s.config.items %}
+      <div class="carte">
+        <div style="font-size:34px">{{ item.icone|default:"✦" }}</div>
+        <h3 style="margin:10px 0 6px">{{ item.titre }}</h3>
+        <p style="opacity:.75;font-size:14.5px;line-height:1.6">{{ item.texte }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>

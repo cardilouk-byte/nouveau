@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ page.meta_titre|default:page.titre|default:header.nom_site }}{% endblock %}</title>
+<meta name="description" content="{{ page.meta_description|default:footer.description }}">
+<meta property="og:title" content="{{ page.meta_titre|default:page.titre }}">
+<meta property="og:description" content="{{ page.meta_description }}">
+{% if page.og_image %}<meta property="og:image" content="{{ page.og_image.url }}">{% endif %}
+<style>
+  :root{
+    --primaire:{{ vars_style.--primaire }}; --secondaire:{{ vars_style.--secondaire }};
+    --fond:{{ vars_style.--fond }}; --texte:{{ vars_style.--texte }};
+    --police-titres:{{ vars_style.--police-titres }}; --police-texte:{{ vars_style.--police-texte }};
+    --arrondi:{{ vars_style.--arrondi }}; --ombre:{{ vars_style.--ombre }};
+    --espace:{{ vars_style.--espace }}; --largeur:{{ vars_style.--largeur }};
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--police-texte);background:var(--fond);color:var(--texte);font-size:var(--taille)}
+  h1,h2,h3{font-family:var(--police-titres)}
+  .annonce{background:var(--secondaire);color:#fff;text-align:center;padding:8px;font-size:13px}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 5%;background:rgba(255,255,255,.06);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(0,0,0,.08)}
+  header.site.sticky{position:sticky;top:0;z-index:50}
+  header.site.glass{background:rgba(255,255,255,.65)}
+  header.site.transparent{background:transparent;position:absolute;width:100%}
+  .brand{font-weight:800;font-size:20px;color:var(--primaire);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand img{height:40px}
+  nav.menu{display:flex;gap:6px;flex-wrap:wrap}
+  nav.menu a{color:var(--texte);text-decoration:none;padding:9px 14px;border-radius:999px;font-size:14px;transition:.2s}
+  nav.menu a:hover{background:var(--secondaire);color:#fff}
+  .btn{display:inline-block;background:linear-gradient(90deg,var(--primaire),var(--secondaire));
+    color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;transition:.25s;border:0;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+  .btn.outline{background:transparent;color:var(--primaire);border:2px solid var(--primaire)}
+  main section{padding:calc(var(--espace) * 3) 5%;max-width:var(--largeur);margin:0 auto}
+  .carte{background:#fff;border-radius:var(--arrondi);box-shadow:var(--ombre);padding:var(--espace);transition:.25s}
+  .carte:hover{transform:translateY(-6px)}
+  .grille{display:grid;gap:var(--espace);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .stat .chiffre{font-size:44px;font-weight:800;color:var(--primaire)}
+  footer.site{background:var(--primaire);color:#e8eaf6;padding:40px 5% 20px;margin-top:40px}
+  footer.site a{color:#c7d2fe;text-decoration:none}
+  .cols{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr 1fr}
+  @keyframes ssa-anim{to{opacity:1;transform:none}}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+{% block style %}{% endblock %}
+</head>
+<body>
+{% if header.barre_annonce %}<div class="annonce">{{ header.barre_annonce }}</div>{% endif %}
+<header class="site {% if header.sticky %}sticky{% endif %} {% if header.glass %}glass{% endif %} {% if header.transparent %}transparent{% endif %}">
+  <a class="brand" href="/">
+    {% if header.logo %}<img src="{{ header.logo.url }}" alt="logo">{% endif %}
+    {{ header.nom_site }}
+  </a>
+  <nav class="menu">
+    {% for m in header.menu %}<a href="{{ m.url }}">{{ m.label }}</a>{% endfor %}
+    {% for m in pages_menu %}<a href="/p/{{ m.slug }}/">{{ m.titre }}</a>{% endfor %}
+    {% if header.bouton_connexion %}<a href="/admin/login/">Connexion</a>{% endif %}
+    {% if header.bouton_inscription %}<a href="/admin/">Inscription</a>{% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="site">
+  <div class="cols">
+    <div>
+      <h3>{{ header.nom_site }}</h3>
+      <p style="opacity:.8;font-size:14px;margin-top:8px">{{ footer.description }}</p>
+      {% if footer.newsletter %}
+        <form style="margin-top:14px;display:flex;gap:8px" method="post" action="#">
+          <input type="email" placeholder="Votre email" style="flex:1;padding:10px;border-radius:8px;border:0">
+          <button class="btn" type="button">OK</button>
+        </form>
+      {% endif %}
+    </div>
+    {% for col in footer.colonnes %}
+      <div>
+        <h4>{{ col.titre }}</h4>
+        <p style="line-height:2;font-size:14px;margin-top:8px">
+          {% for l in col.liens %}<a href="{{ l.url }}">{{ l.label }}</a><br>{% endfor %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:26px;opacity:.7;font-size:13px">
+    {{ footer.copyright }}
+    {% if footer.mentions_legales_url %} · <a href="{{ footer.mentions_legales_url }}">Mentions légales</a>{% endif %}
+    {% if footer.confidentialite_url %} · <a href="{{ footer.confidentialite_url }}">Confidentialité</a>{% endif %}
+  </p>
+</footer>
+</body>
+</html>

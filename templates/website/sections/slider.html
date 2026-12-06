@@ -1,0 +1,27 @@
+<section style="max-width:none;padding:0">
+  <div id="ssa-slider" style="position:relative;min-height:380px;overflow:hidden">
+    {% for slide in s.config.slides %}
+      <div class="ssa-slide" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        text-align:center;color:#fff;padding:24px;
+        background:linear-gradient(120deg, var(--primaire), var(--secondaire));
+        {% if slide.image %}background:url('{{ slide.image }}') center/cover;{% endif %}
+        {% if forloop.first %}opacity:1{% else %}opacity:0;transition:opacity 1s{% endif %}">
+        <div>
+          <h2 style="font-size:40px">{{ slide.titre }}</h2>
+          {% if slide.texte %}<p style="font-size:19px;opacity:.9;margin-top:10px">{{ slide.texte }}</p>{% endif %}
+          {% if slide.bouton_url %}<a class="btn" style="margin-top:18px" href="{{ slide.bouton_url }}">{{ slide.bouton_label|default:"Voir" }}</a>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+<script>
+  (function(){
+    var slides = document.querySelectorAll('.ssa-slide'), i = 0;
+    if (slides.length < 2) return;
+    setInterval(function(){
+      slides[i].style.opacity = 0; i = (i + 1) % slides.length;
+      slides[i].style.opacity = 1;
+    }, 4000);
+  })();
+</script>
