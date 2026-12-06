@@ -50,7 +50,9 @@
         <div><label>Animasyon (Motion Studio)</label>
           <select name="anim_type">
             <option value="">— Pa gen —</option>
-            {% for a in 'fade-in,slide-in,zoom-in'|split:',' %}<option value="{{ a }}" {% if s.animation.type == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+            <option value="fade-in" {% if s.animation.type == "fade-in" %}selected{% endif %}>Fade In</option>
+            <option value="slide-in" {% if s.animation.type == "slide-in" %}selected{% endif %}>Slide In</option>
+            <option value="zoom-in" {% if s.animation.type == "zoom-in" %}selected{% endif %}>Zoom In</option>
           </select>
         </div>
         <div><label>Durée (ms)</label><input name="anim_duree" type="number" value="{{ s.animation.duree|default:800 }}" style="width:110px"></div>
