@@ -12,11 +12,18 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # Services santral
+    "audit",
+    "notifications",
+    "configuration",
+    "backups",
+    # Site vitrine + builder
+    "website",
+    # Gestyon lekòl
     "core",
     "eleves",
     "carnet",
     "finances",
-    "notifications",
 ]
 
 MIDDLEWARE = [
