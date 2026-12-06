@@ -4,12 +4,15 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.template.loader import render_to_string
 from .forms import CarnetCouvertureForm, PageCarnetForm
 from .models import Carnet
+from finances.services import bulletin_debloke
+from notifications.services import notifie_bulletin_bloke
 
 
 @login_required
 def carnet_detail(request, pk):
     carnet = get_object_or_404(Carnet, pk=pk)
-    return render(request, "carnet/carnet.html", {"carnet": carnet})
+    debloke = bulletin_debloke(carnet.eleve, request.user)
+    return render(request, "carnet/carnet.html", {"carnet": carnet, "debloke": debloke})
 
 
 @permission_required("carnet.change_carnet", raise_exception=True)
@@ -50,8 +53,11 @@ def supprimer_page(request, pk):
 
 @login_required
 def carnet_pdf(request, pk):
-    """Enprime carnet la jan li ye a — 3D preview a vin PDF reyèl."""
+    """PDF carnet la — BLOKE si elèv la poko a jou ak peman l (eksepte pèsonèl lekòl la)."""
     carnet = get_object_or_404(Carnet, pk=pk)
+    if not bulletin_debloke(carnet.eleve, request.user):
+        notifie_bulletin_bloke(request.user, carnet.eleve)
+        return render(request, "carnet/bloke.html", {"carnet": carnet}, status=403)
     html = render_to_string("carnet/carnet_print.html", {"carnet": carnet}, request=request)
     try:
         from weasyprint import HTML

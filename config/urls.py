@@ -8,6 +8,8 @@ urlpatterns = [
     path("", include("core.urls")),
     path("eleves/", include("eleves.urls")),
     path("carnet/", include("carnet.urls")),
+    path("finances/", include("finances.urls")),
+    path("notifications/", include("notifications.urls")),
 ]
 
 if settings.DEBUG:
