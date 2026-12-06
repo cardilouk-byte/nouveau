@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sitwyasyon — {{ eleve }}{% endblock %}
+{% block h1 %}💰 Sitwyasyon financière — {{ eleve }}{% endblock %}
+{% block content %}
+<div class="grid c4">
+  <div class="card"><div class="num">{{ total_du }}</div><div class="lbl">Total pou peye (G)</div></div>
+  <div class="card"><div class="num">{{ total_paye }}</div><div class="lbl">Deja peye (G)</div></div>
+  <div class="card"><div class="num">{{ reste }}</div><div class="lbl">Rès (G)</div></div>
+  <div class="card">
+    {% if a_jour %}<div class="num ok" style="-webkit-text-fill-color:#22c55e">✔ A jou</div><div class="lbl">Bulletin debloke</div>
+    {% else %}<div class="num ko" style="-webkit-text-fill-color:#ef4444">✖ poko</div><div class="lbl">Bulletin bloke jiskaske peman an fini</div>{% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h2>Istorik peman yo</h2>
+  <table>
+    <tr><th>Resi</th><th>Motif</th><th>Montan</th><th>Date</th></tr>
+    {% for p in paiements %}
+    <tr><td>{{ p.numero_recu }}</td><td>{{ p.motif }}</td><td>{{ p.montant }} G</td><td>{{ p.date|date:"d/m/Y H:i" }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4" style="color:#a9b2de">Pa gen peman ki anrejistre.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

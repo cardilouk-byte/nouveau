@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Bulletin bloke{% endblock %}
+{% block h1 %}🔒 Bulletin poko disponib{% endblock %}
+{% block content %}
+<div class="card" style="max-width:620px;text-align:center">
+  <div style="font-size:52px">🔒</div>
+  <h2 style="margin:14px 0">Bulletin {{ carnet.annee|default:"" }} la bloke</h2>
+  <p style="color:#a9b2de;line-height:1.9;font-size:14.5px">
+    Règ lekòl la: <b>se lè peman frais yo fini</b> ke elèv la resevwa bulletin li.<br>
+    Elèv: <b>{{ carnet.eleve }}</b> — Matricule: {{ carnet.eleve.matricule }}<br><br>
+    Tanpri ale nan biwo comptability a pou fè rès peman an, oswa gade sitwyasyon ou nan peman.
+    Yon notifikasyon parèt nan kliyèt ou a.
+  </p>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+    <a class="btn gold" href="{% url 'finances:situation' carnet.eleve.pk %}">💰 Wè sitwyasyon peman mwen</a>
+    <a class="btn" href="{% url 'notifications:liste' %}">🔔 Notifikasyon mwen</a>
+  </div>
+</div>
+{% endblock %}

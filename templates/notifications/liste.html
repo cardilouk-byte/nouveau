@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Notifikasyon{% endblock %}
+{% block h1 %}🔔 Notifikasyon ou{% endblock %}
+{% block content %}
+<div style="max-width:760px">
+  {% for n in notifs %}
+    <div class="notifi {% if not n.lu %}pa-lu{% endif %}">
+      <div class="ikn">
+        {% if n.type_notif == 'PAIEMENT' %}💰{% elif n.type_notif == 'BULLETIN' %}📔{% elif n.type_notif == 'ABSENCE' %}🚫{% else %}📣{% endif %}
+      </div>
+      <div>
+        <a class="tit" href="{% url 'notifications:marke_lu' n.pk %}">{{ n.titre }}</a>
+        {% if n.message %}<div class="msj">{{ n.message }}</div>{% endif %}
+        <div class="dt">{{ n.cree_le|date:"d/m/Y H:i" }}{% if not n.lu %} — <span class="ko">poko li</span>{% endif %}</div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card"><p style="color:#a9b2de">Pa gen notifikasyon pou kounye a.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

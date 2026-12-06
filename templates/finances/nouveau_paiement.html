@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Nouvo peman{% endblock %}
+{% block h1 %}💰 Nouvo peman — {{ eleve }}{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns:1fr 1fr;max-width:900px">
+  <div class="card">
+    <h2>Sitwyasyon financière</h2>
+    <p style="line-height:2.1;font-size:14.5px">
+      <b>Total pou peye:</b> {{ total_du }} G<br>
+      <b>Deja peye:</b> <span class="ok">{{ total_paye }} G</span><br>
+      <b>Rès:</b> <span class="ko">{{ reste }} G</span>
+    </p>
+  </div>
+  <div class="card">
+    <h2>Anrejistre yon peman</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label>Montan (Gourdes)</label>
+      <input type="number" name="montant" step="0.01" required>
+      <label>Motif</label>
+      <input type="text" name="motif" value="Versement scolarité">
+      <label>Nimewo resi (opsyonèl — otomatik si vid)</label>
+      <input type="text" name="numero_recu" placeholder="REC-000001">
+      <button class="btn green" type="submit">💾 Sove peman + notifye paran an</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
