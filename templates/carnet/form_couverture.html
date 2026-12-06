@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Modifye couverture{% endblock %}
+{% block h1 %}✏️ Modifye couverture carnet{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">💾 Sove</button>
+    <a class="btn danger" href="{% url 'carnet:detail' carnet.pk %}">Anile</a>
+  </form>
+</div>
+{% endblock %}

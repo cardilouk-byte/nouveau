@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Verifikasyon carnet{% endblock %}
+{% block h1 %}✅ Verifikasyon otantisite{% endblock %}
+{% block content %}
+<div class="card" style="max-width:560px">
+  {% if valide %}
+    <p class="ok" style="font-size:18px;font-weight:700">✔ Dokiman sa a otantik.</p>
+  {% else %}
+    <p class="ko" style="font-size:18px;font-weight:700">✖ Dokiman sa a pa rekonèt.</p>
+  {% endif %}
+  <p style="margin-top:14px;line-height:1.9;font-size:14px">
+    <b>Elèv:</b> {{ carnet.eleve }}<br>
+    <b>Matricule:</b> {{ carnet.eleve.matricule }}<br>
+    <b>Etablisman:</b> {{ carnet.ecole.nom }}<br>
+    <b>Ane:</b> {{ carnet.annee|default:"—" }}<br>
+    <b>Kreye:</b> {{ carnet.cree_le|date:"d/m/Y H:i" }}
+  </p>
+</div>
+{% endblock %}

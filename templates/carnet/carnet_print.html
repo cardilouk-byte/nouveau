@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet — {{ carnet.eleve }}</title>
+<style>
+  :root{ --primaire:{{ carnet.ecole.couleur_primaire }}; --secondaire:{{ carnet.ecole.couleur_secondaire }}; --papier:#f7f3e8; }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Georgia,serif}
+  .couverture{width:100%;height:860px;color:#fff;padding:34px;
+    background:linear-gradient(145deg,var(--primaire) 0%,#12215a 60%,#0c1544 100%);
+    border:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .cadre{border:2px solid var(--secondaire);border-radius:8px;padding:26px;height:100%;
+         display:flex;flex-direction:column;align-items:center;gap:18px;}
+  .logo{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;
+        align-items:center;justify-content:center;font-size:11px;color:var(--primaire);text-align:center;padding:8px}
+  .nom-ecole{color:var(--secondaire);letter-spacing:2px;font-weight:bold;text-align:center;font-size:13px;text-transform:uppercase}
+  h1.titre{font-size:40px;margin:0;text-align:center}
+  .sous-titre{font-size:22px;font-style:italic;text-align:center}
+  .devise{margin-top:auto;color:#f0d9a0;font-style:italic;text-align:center}
+  .annee{border:1px solid var(--secondaire);padding:6px 22px;border-radius:4px;color:#fff}
+  .page{background:var(--papier);width:100%;height:860px;padding:34px;page-break-after:always;color:#1a1a1a}
+  .page h2{color:var(--primaire);border-bottom:2px solid var(--secondaire);padding-bottom:6px;font-size:15px;text-transform:uppercase;margin-bottom:14px}
+  .page .contenu{font-size:13.5px;line-height:1.6}
+  .page .foot{margin-top:34px;color:var(--primaire);font-style:italic;font-size:12px;border-top:1px dashed #999;padding-top:10px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="couverture">
+  <div class="cadre">
+    <div class="logo">
+      {% if carnet.ecole.logo %}<img src="{{ carnet.ecole.logo.url }}" alt="logo">{% else %}LOGO LEKÒL{% endif %}
+    </div>
+    <div class="nom-ecole">{{ carnet.ecole.nom }}<br><small>{{ carnet.ecole.adresse }} — Tél: {{ carnet.ecole.telephone }}</small></div>
+    <h1 class="titre">{{ carnet.titre_couverture }}</h1>
+    <div class="sous-titre">{{ carnet.sous_titre }}</div>
+    <div class="annee">Année Académique&nbsp; {{ carnet.annee|default:"—" }}</div>
+    <div class="devise">« {{ carnet.phrase_couverture }} »</div>
+  </div>
+</div>
+{% for page in carnet.pages.all %}
+  <div class="page">
+    <h2>{{ page.titre|default:page.get_type_page_display }}</h2>
+    <div class="contenu">{{ page.contenu|linebreaks }}</div>
+    <div class="foot"><span>{{ carnet.devise_impression }}</span><span>p.{{ page.numero }}</span></div>
+  </div>
+{% endfor %}
+</body>
+</html>
