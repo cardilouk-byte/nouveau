@@ -1,0 +1,40 @@
+{% extends "panel/base.html" %}
+{% block title %}Site vitrine{% endblock %}
+{% block h1 %}🏠 Site vitrine — vue générale{% endblock %}
+{% block content %}
+<div class="grid c4">
+  <div class="card"><div class="num">{{ pages|length }}</div><div class="lbl">Paj total</div></div>
+  <div class="card"><div class="num">{{ publiees }}</div><div class="lbl">Paj pibliye</div></div>
+  <div class="card"><div class="num">{{ templates|length }}</div><div class="lbl">Modèl design</div></div>
+  <div class="card"><div class="num">{{ nb_sections }}</div><div class="lbl">Seksyon kreye</div></div>
+</div>
+<div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:18px">
+  <div class="card">
+    <h2 style="font-size:15px;margin-bottom:12px">📄 Paj yo</h2>
+    <table>
+      <tr><th>Paj</th><th>Slug</th><th>Statut</th><th>Aksyon</th></tr>
+      {% for p in pages %}
+      <tr>
+        <td><a class="link" href="{% url 'website:builder' p.pk %}">{{ p.titre }}</a></td>
+        <td class="chap">{{ p.slug }}</td>
+        <td>{% if p.statut == 'PUBLIE' %}<span class="pil g">Publiée</span>{% elif p.statut == 'PREPROD' %}<span class="pil j">Préprod</span>{% else %}<span class="pil b">Brouillon</span>{% endif %}</td>
+        <td style="white-space:nowrap">
+          <a class="btn mini" href="{% url 'website:builder' p.pk %}">Éditer</a>
+          <a class="btn mini gold" href="{% url 'website:preview' p.pk %}" target="_blank">👁️</a>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="chap">Pa gen paj — kreye youn nan "Gestion des pages".</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2 style="font-size:15px;margin-bottom:12px">⚡ Aksyon rapid</h2>
+    <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-start">
+      <a class="btn" href="{% url 'website:pages' %}">➕ Kreye yon paj</a>
+      <a class="btn gold" href="{% url 'website:templates' %}">🧩 Chwazi yon modèl (20)</a>
+      <a class="btn" href="{% url 'website:design' %}">🎨 Design System</a>
+      <a class="btn green" href="{% url 'website:accueil' %}" target="_blank">🌍 Wè sit piblik la</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

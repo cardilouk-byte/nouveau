@@ -1,0 +1,26 @@
+{% extends "panel/base.html" %}
+{% block title %}Réglages paj{% endblock %}
+{% block h1 %}⚙️ Réglages + SEO — {{ page.titre }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Titre</label><input name="titre" value="{{ page.titre }}">
+    <label>Ordre nan meni a</label><input name="ordre" type="number" value="{{ page.ordre }}">
+    <label>Statut</label>
+    <select name="statut">
+      <option value="BROUILLON" {% if page.statut == 'BROUILLON' %}selected{% endif %}>Brouillon (éditation)</option>
+      <option value="PREPROD" {% if page.statut == 'PREPROD' %}selected{% endif %}>Préproduction</option>
+      <option value="PUBLIE" {% if page.statut == 'PUBLIE' %}selected{% endif %}>Publiée (production)</option>
+    </select>
+    <label><input type="checkbox" name="visible_menu" {% if page.visible_menu %}checked{% endif %} style="width:auto"> Vizib nan meni piblik la</label>
+    <label>Meta titre (Google)</label><input name="meta_titre" value="{{ page.meta_titre }}">
+    <label>Meta description</label><textarea name="meta_description" rows="3">{{ page.meta_description }}</textarea>
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn" type="submit">💾 Sove</button>
+      <a class="btn gold" href="{% url 'website:preview' page.pk %}" target="_blank">👁️ Preview</a>
+      <a class="btn danger" href="{% url 'website:pages' %}">Retou</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

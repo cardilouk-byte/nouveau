@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Panel — Smart School Archive{% endblock %}</title>
+<style>
+  :root{ --nuit:#0b1230; --electrique:#3b5bff; --violet:#8b5cf6; --verde:#22c55e;
+    --rj:#ef4444; --ore:#b8860b; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;color:#e8eaf6;
+    background:radial-gradient(1200px 600px at 10% -10%, #1d2a6e 0%, transparent 60%),
+               radial-gradient(900px 500px at 110% 10%, #4c1d95 0%, transparent 55%),
+               linear-gradient(160deg, var(--nuit) 0%, #0a0f26 100%);}
+  .layout{display:flex;min-height:100vh}
+  .sidebar{width:270px;flex-shrink:0;padding:20px 12px;overflow-y:auto;max-height:100vh;position:sticky;top:0;
+    background:rgba(255,255,255,.06);backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.08)}
+  .brand{font-weight:800;font-size:18px;background:linear-gradient(90deg,#7aa2ff,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand small{display:block;color:#93a0d8;font-size:10.5px;letter-spacing:2px}
+  .grp{margin-top:16px;font-size:10.5px;letter-spacing:1.6px;color:#6a77b3;text-transform:uppercase;padding:0 14px}
+  .nav{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  .nav a{color:#c6cdf3;text-decoration:none;padding:9px 14px;border-radius:10px;font-size:13.5px;transition:.15s}
+  .nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav a.active{background:linear-gradient(90deg,rgba(59,91,255,.35),rgba(139,92,246,.25));
+    border:1px solid rgba(122,162,255,.35);color:#fff}
+  .main{flex:1;padding:26px 32px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:14px;flex-wrap:wrap}
+  .topbar h1{font-size:22px}
+  .badge-user{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-size:13px}
+  .card{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.10);
+    border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.2s}
+  .card:hover{border-color:rgba(122,162,255,.35)}
+  .grid{display:grid;gap:16px}
+  .grid.c4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .num{font-size:30px;font-weight:800;background:linear-gradient(90deg,#7aa2ff,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lbl{color:#a9b2de;font-size:12.5px;margin-top:3px}
+  .btn{display:inline-block;background:linear-gradient(90deg,var(--electrique),var(--violet));color:#fff;
+    text-decoration:none;border:0;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;
+    cursor:pointer;transition:.2s}
+  .btn:hover{filter:brightness(1.15)}
+  .btn.gold{background:linear-gradient(90deg,#b8860b,#d4af37)}
+  .btn.danger{background:linear-gradient(90deg,#dc2626,#ef4444)}
+  .btn.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+  .btn.mini{padding:5px 10px;font-size:12px;border-radius:7px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{color:#9fb0f0;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+     padding:9px 11px;border-bottom:1px solid rgba(255,255,255,.12)}
+  td{padding:10px 11px;border-bottom:1px solid rgba(255,255,255,.06)}
+  tr:hover td{background:rgba(255,255,255,.04)}
+  input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    color:#fff;padding:10px 12px;border-radius:9px;font-size:13.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--electrique)}
+  label{font-size:12px;color:#a9b2de;display:block;margin:10px 0 4px}
+  .ok{color:var(--verde)} .ko{color:var(--rj)}
+  a.link{color:#8fb0ff;text-decoration:none} a.link:hover{text-decoration:underline}
+  .chap{color:#6a77b3;font-size:12px}
+  code{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:6px;font-size:12.5px;color:#a5f3fc}
+  .pil{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .pil.b{background:rgba(59,91,255,.25);color:#a5b8ff} .pil.g{background:rgba(34,197,94,.2);color:#86efac}
+  .pil.j{background:rgba(245,158,11,.2);color:#fcd34d} .pil.r{background:rgba(239,68,68,.2);color:#fca5a5}
+  footer{margin-top:26px;color:#5d6aa0;font-size:11.5px;text-align:center}
+  @media(max-width:860px){.sidebar{width:64px}.sidebar .brand small,.sidebar .nav a span,.sidebar .grp{display:none}.main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Smart School<small>ARCHIVE — PANEL</small></div>
+    <div class="grp">Général</div>
+    <nav class="nav">
+      <a href="{% url 'core:dashboard' %}">📊 <span>Tableau de bord</span></a>
+    </nav>
+    <div class="grp">Site vitrine</div>
+    <nav class="nav">
+      <a href="{% url 'website:vitrine' %}" {% if page_active == 'site' %}class="active"{% endif %}>🏠 <span>Vue générale</span></a>
+      <a href="{% url 'website:templates' %}" {% if page_active == 'templates' %}class="active"{% endif %}>🧩 <span>Templates (20 modèls)</span></a>
+      <a href="{% url 'website:pages' %}" {% if page_active == 'pages' %}class="active"{% endif %}>📄 <span>Gestion des pages</span></a>
+      <a href="{% url 'website:header' %}" {% if page_active == 'header' %}class="active"{% endif %}>🔝 <span>Header</span></a>
+      <a href="{% url 'website:sliders' %}" {% if page_active == 'sliders' %}class="active"{% endif %}>🎞️ <span>Slider / Diaporama</span></a>
+      <a href="{% url 'website:footer' %}" {% if page_active == 'footer' %}class="active"{% endif %}>🔚 <span>Footer</span></a>
+      <a href="{% url 'website:sections' %}" {% if page_active == 'sections' %}class="active"{% endif %}>🧱 <span>Sections & composants</span></a>
+      <a href="{% url 'website:design' %}" {% if page_active == 'design' %}class="active"{% endif %}>🎨 <span>Design System</span></a>
+      <a href="{% url 'website:media' %}" {% if page_active == 'media' %}class="active"{% endif %}>🖼️ <span>Médiathèque</span></a>
+      <a href="{% url 'website:seo' %}" {% if page_active == 'seo' %}class="active"{% endif %}>🔍 <span>SEO</span></a>
+      <a href="{% url 'website:versions' pk=1 %}" style="opacity:.55" title="Chak paj gen pwòp vèsyon li">🕘 <span>Historique des versions</span></a>
+    </nav>
+    <div class="grp">Sauvegarde & système</div>
+    <nav class="nav">
+      <a href="{% url 'backups:design' %}" {% if page_active == 'backups_design' %}class="active"{% endif %}>💾 <span>Sauvegarde du design</span></a>
+      <a href="{% url 'backups:system' %}" {% if page_active == 'backups_system' %}class="active"{% endif %}>🗄️ <span>Sauvegarde du système</span></a>
+      <a href="{% url 'audit:journal' %}" {% if page_active == 'audit' %}class="active"{% endif %}>🛡️ <span>Audit et sécurité</span></a>
+    </nav>
+    <div class="grp">Configuration</div>
+    <nav class="nav">
+      <a href="{% url 'configuration:index' %}" {% if page_active == 'config' %}class="active"{% endif %}>⚙️ <span>Panneau de configuration</span></a>
+    </nav>
+    <div class="grp">Gestion scolaire</div>
+    <nav class="nav">
+      <a href="{% url 'eleves:liste' %}">🎓 <span>Élèves</span></a>
+      <a href="/admin/finances/">💰 <span>Finances</span></a>
+      <a href="/admin/">🗄️ <span>Administration Django</span></a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <h1>{% block h1 %}{% endblock %}</h1>
+      <div class="badge-user">👤 {{ user.username }}</div>
+    </div>
+    {% if messages %}
+      {% for m in messages %}<div class="card" style="margin-bottom:14px;padding:12px 18px"><b>{{ m }}</b></div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+    <footer>Smart School Archive — yon onglet = yon paj, tout konfigirasyon santralize</footer>
+  </main>
+</div>
+</body>
+</html>
