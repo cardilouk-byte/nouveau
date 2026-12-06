@@ -1,6 +1,7 @@
 import io
 import json
 
+from django.apps import apps
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core import serializers
@@ -9,6 +10,12 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from audit.services import tracer
 from .models import DesignBackup, SystemBackup
+
+MODELES_DUMP = [
+    ("eleves", "Eleve"), ("carnet", "Ecole"), ("carnet", "Carnet"),
+    ("carnet", "PageCarnet"), ("finances", "Paiement"), ("finances", "FraisAnnee"),
+    ("notifications", "Notification"), ("audit", "JournalAudit"),
+]
 
 
 @staff_member_required
@@ -33,19 +40,11 @@ def design_backups(request):
 @staff_member_required
 def system_backups(request):
     if request.method == "POST" and request.POST.get("action") == "creer":
-        # Dump tout done akademik yo (elèv, carnet, peman, nòt...)
-        flux = io.StringIO()
-        from django.contrib.auth import get_user_model
-        models_dump = [
-            ("eleves", "Eleve"), ("carnet", "Ecole"), ("carnet", "Carnet"),
-            ("carnet", "PageCarnet"), ("finances", "Paiement"), ("finances", "FraisAnnee"),
-            ("notifications", "Notification"), ("audit", "JournalAudit"),
-        ]
         data = []
-        for app_label, model in models_dump:
+        for app_label, model_name in MODELES_DUMP:
             try:
-                data += json.loads(serializers.serialize("json",
-                    serializers.serialize.__self__ if False else _qs(app_label, model)))
+                modele = apps.get_model(app_label, model_name)
+                data += json.loads(serializers.serialize("json", modele.objects.all()))
             except Exception:
                 pass
         contenu = json.dumps(data, indent=1)
@@ -59,8 +58,3 @@ def system_backups(request):
     return render(request, "panel/backups_system.html", {
         "backups": SystemBackup.objects.all(), "page_active": "backups_system",
     })
-
-
-def _qs(app_label, model_name):
-    from django.apps import apps
-    return apps.get_model(app_label, model_name).objects.all()
