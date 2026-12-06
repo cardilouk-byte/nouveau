@@ -58,6 +58,11 @@ class SiteSection(models.Model):
             self.ordre = (SiteSection.objects.filter(page=self.page).count() + 1)
         super().save(*args, **kwargs)
 
+    @property
+    def template_name(self):
+        """Modèl HTML seksyon an selon tip li."""
+        return "website/sections/" + self.type_section.lower() + ".html"
+
     def __str__(self):
         return str(self.page) + " — " + self.get_type_section_display()
 
