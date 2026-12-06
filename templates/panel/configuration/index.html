@@ -1,0 +1,15 @@
+{% extends "panel/base.html" %}
+{% block title %}Configuration{% endblock %}
+{% block h1 %}⚙️ Panneau de configuration — santralize{% endblock %}
+{% block content %}
+<div class="grid c4">
+  {% for slug, titre in categories %}
+  <a href="{% url 'configuration:kategori' slug %}" style="text-decoration:none">
+    <div class="card" style="height:100%">
+      <h3 style="font-size:14.5px">{{ titre }}</h3>
+      <p class="chap" style="margin-top:8px">/panel/configuration/{{ slug }}/</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

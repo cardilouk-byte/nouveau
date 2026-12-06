@@ -1,0 +1,36 @@
+{% extends "panel/base.html" %}
+{% block title %}Sauvegarde design{% endblock %}
+{% block h1 %}💾 Design Backup{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:14px;max-width:560px">
+  <form method="post" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="creer">
+    <div style="flex:1;min-width:150px"><label>Nom</label><input name="nom" placeholder="Design refont 2026"></div>
+    <div style="min-width:110px"><label>Version</label><input name="version" value="v1.0"></div>
+    <button class="btn green" type="submit">💾 Kreye backup</button>
+  </form>
+  <p class="chap" style="margin-top:10px">Sove tout: templates, paj, seksyon, header, footer, design system, animasyon, SEO.</p>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Nom</th><th>Version</th><th>Kreye</th><th>Date</th><th>Aksyon</th></tr>
+    {% for b in backups %}
+    <tr>
+      <td>{{ b.nom }}</td>
+      <td><span class="pil b">{{ b.version }}</span></td>
+      <td>{{ b.cree_par|default:"—" }}</td>
+      <td class="chap">{{ b.cree_le|date:"d/m/Y H:i" }}</td>
+      <td>
+        <form method="post" onsubmit="return confirm('Restore design depi {{ b.nom }}? Sit piblik la pral chanje.')">
+          {% csrf_token %}<input type="hidden" name="action" value="restaurer">
+          <input type="hidden" name="backup" value="{{ b.pk }}">
+          <button class="btn mini gold" type="submit">↩️ Restore</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}<tr><td colspan="5" class="chap">Pa gen design backup.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

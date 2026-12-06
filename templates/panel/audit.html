@@ -1,0 +1,27 @@
+{% extends "panel/base.html" %}
+{% block title %}Audit{% endblock %}
+{% block h1 %}🛡️ Audit et sécurité{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:14px;max-width:420px">
+  <form method="get" style="display:flex;gap:10px;align-items:flex-end">
+    <div style="flex:1"><label>Recherche</label><input name="q" value="{{ q }}" placeholder="action oswa objet..."></div>
+    <button class="btn" type="submit">🔍</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Objet</th><th>Détail</th></tr>
+    {% for j in journal %}
+    <tr>
+      <td class="chap">{{ j.date|date:"d/m/Y H:i:s" }}</td>
+      <td>{{ j.utilisateur|default:"système" }}</td>
+      <td><span class="pil b">{{ j.action }}</span></td>
+      <td>{{ j.objet|default:"—" }}</td>
+      <td class="chap">{{ j.detail|default:"—" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="5" class="chap">Jounal la vid.</td></tr>
+    {% endfor %}
+  </table>
+  <p class="chap" style="margin-top:12px">🔒 Tras yo pa ka efasé (se sèlman superuser, e pa pakèt).</p>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "panel/base.html" %}
+{% block title %}Sauvegarde système{% endblock %}
+{% block h1 %}🗄️ System Backup{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:14px;max-width:560px">
+  <form method="post" style="display:flex;gap:10px;align-items:flex-end">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="creer">
+    <div style="flex:1"><label>Nom</label><input name="nom" placeholder="Backup quotidien"></div>
+    <button class="btn green" type="submit">🗄️ Kreye backup</button>
+  </form>
+  <p class="chap" style="margin-top:10px">
+    Dump done lekòl yo: elèv, carnet, peman, notifikasyon, audit — anrejistre kòm fichye JSON telechajab.
+    ⚠️ Anvan yon restore konplè, teste vèsyon nan yon anviwònman separe.
+  </p>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Nom</th><th>Gwosè</th><th>Integrity</th><th>Kreye</th><th>Date</th><th>Fichye</th></tr>
+    {% for b in backups %}
+    <tr>
+      <td>{{ b.nom }}</td>
+      <td>{{ b.taille_octets }} o</td>
+      <td>{% if b.integrity_ok %}<span class="pil g">OK</span>{% else %}<span class="pil r">échec</span>{% endif %}</td>
+      <td>{{ b.cree_par|default:"—" }}</td>
+      <td class="chap">{{ b.cree_le|date:"d/m/Y H:i" }}</td>
+      <td>{% if b.fichier %}<a class="link" href="{{ b.fichier.url }}">⬇️ Telechaje</a>{% endif %}</td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="chap">Pa gen system backup.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

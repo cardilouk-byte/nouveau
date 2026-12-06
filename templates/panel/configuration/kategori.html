@@ -1,0 +1,46 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+{% block h1 %}{{ titre }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:760px">
+  <p class="chap" style="margin-bottom:12px">Tout paramèt sa a nan bazdone a, ak istorik modifikasyon nan jounal audit la.</p>
+  <form method="post">
+    {% csrf_token %}
+    <table>
+      <tr><th>Kle</th><th>Valè</th><th>Deskripsyon</th><th></th></tr>
+      {% for p in params %}
+      <tr>
+        <td class="chap"><b>{{ p.cle }}</b>{% if p.sensible %} 🔒{% endif %}</td>
+        <td>
+          {% if p.sensible %}<input value="🔒 (mande validasyon)" disabled>
+          {% else %}<input name="param_{{ p.pk }}" value="{{ p.valeur }}">{% endif %}
+        </td>
+        <td class="chap">{{ p.description }}</td>
+        <td>
+          {% if p.sensible %}<span class="pil j">sansib</span>
+          {% else %}
+          <form method="post" action="{% url 'configuration:param_supprimer' p.pk %}" onsubmit="return confirm('Siprime paramèt sa a?')">
+            {% csrf_token %}<button class="btn mini danger" type="submit">🗑️</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="chap">Pa gen paramèt pou kategori sa a — ajoute youn anba a.</td></tr>
+      {% endfor %}
+    </table>
+    <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px">
+      <h3 style="font-size:13.5px;margin-bottom:6px">➕ Nouvo paramèt</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div><label>Kle</label><input name="cle" placeholder="ex: langue_defaut"></div>
+        <div style="flex:1;min-width:160px"><label>Valè</label><input name="valeur"></div>
+        <div style="flex:1;min-width:160px"><label>Deskripsyon</label><input name="description"></div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn green" type="submit">💾 Enregistrer</button>
+      <a class="btn danger" href="{% url 'configuration:kategori' slug %}">Réinitialiser</a>
+      <a class="btn" href="{% url 'configuration:index' %}">← Tout kategori</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
