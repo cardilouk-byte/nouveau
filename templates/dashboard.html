@@ -9,20 +9,36 @@
   <div class="card"><div class="num">{{ ecole.devise|default:"…" }}</div><div class="lbl">Deviz lekòl la</div></div>
 </div>
 
-<div class="grid" style="margin-top:22px;grid-template-columns:1fr 1fr">
+<div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
   <div class="card">
     <h2>⚡ Aksyon rapid</h2>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <a class="btn" href="{% url 'eleves:liste' %}">🎓 Wè elèv yo</a>
       <a class="btn gold" href="/admin/carnet/carnet/add/">📔 Nouvo carnet</a>
-      <a class="btn" href="/admin/">⚙️ Konfigirasyon</a>
+      <a class="btn green" href="/admin/finances/paiement/add/">💰 Nouvo peman</a>
+      <a class="btn" href="{% url 'notifications:liste' %}">🔔 Notifikasyon</a>
     </div>
+  </div>
+  <div class="card">
+    <h2>🔔 Dènye notifikasyon</h2>
+    {% for n in user.notifications.all|slice:":4" %}
+      <p style="margin:9px 0;font-size:13.5px">
+        <a class="link" href="{% url 'notifications:marke_lu' n.pk %}">
+          {% if n.type_notif == 'PAIEMENT' %}💰{% elif n.type_notif == 'BULLETIN' %}📔{% else %}📣{% endif %}
+          {{ n.titre }}</a>
+        <br><span style="color:#5d6aa0">{{ n.cree_le|date:"d/m H:i" }}{% if not n.lu %} — <span class="ko">poko li</span>{% endif %}</span>
+      </p>
+    {% empty %}
+      <p style="color:#a9b2de">Pa gen notifikasyon.</p>
+    {% endfor %}
   </div>
   <div class="card">
     <h2>ℹ️ Estati pwojè a</h2>
     <p style="color:#a9b2de;font-size:13.5px;line-height:1.7">
-      Modil ki aktif: <span class="ok">Tablo bò</span>, <span class="ok">Elèv</span>, <span class="ok">Carnet (3D + PDF + QR)</span>.<br>
-      Pwochen faz: peryòd, nòt, bulletin, presans, finans, IA, audit.
+      Aktif: <span class="ok">Tablo bò</span>, <span class="ok">Elèv</span>, <span class="ok">Carnet 3D + PDF + QR</span>,
+      <span class="ok">Finans</span>, <span class="ok">Notifications</span>.<br>
+      Règ bulletin: <b>se lè peman an fini</b> ke paran an resevwa bulletin timoun nan.<br>
+      Pwochen faz: peryòd, nòt, presans, IA, audit.
     </p>
   </div>
 </div>
