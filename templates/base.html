@@ -100,7 +100,7 @@
   <aside class="sidebar">
     <div class="brand">Smart School<small>ARCHIVE</small></div>
     <nav class="nav">
-      <a href="{% url 'core:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">📊 <span>Tablo bò</span></a>
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">📊 <span>Tablo bò</span></a>
       <a href="{% url 'eleves:liste' %}" class="{% if request.resolver_match.url_name == 'liste' %}active{% endif %}">🎓 <span>Elèv</span></a>
       <a href="/admin/finances/" {% if '/finances/' in request.path %}class="active"{% endif %}>💰 <span>Finans</span></a>
       <a href="/admin/">⚙️ <span>Administrasyon</span></a>

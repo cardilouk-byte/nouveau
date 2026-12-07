@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification de document</title>
+<style>
+  body { font-family:system-ui,Segoe UI,sans-serif; background:#f4f6fb; margin:0; padding:24px; color:#111827; }
+  .box { max-width:520px; margin:8vh auto; background:#fff; border-radius:16px; padding:28px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+  .ok { color:#15803d; } .ko { color:#b91c1c; }
+  dl { display:grid; grid-template-columns:150px 1fr; gap:8px 12px; margin:16px 0 0; }
+  dt { color:#6b7280; } dd { margin:0; font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>{{ school.name|default:"Établissement" }}</h2>
+    {% if valid %}
+      <h3 class="ok">✔ Document authentique</h3>
+      <dl>
+        <dt>Type</dt><dd>{{ doc.kind }}</dd>
+        <dt>Intitulé</dt><dd>{{ doc.label }}</dd>
+        <dt>Élève</dt><dd>{{ doc.student.full_name }}</dd>
+        <dt>Matricule</dt><dd>{{ doc.student.matricule }}</dd>
+        <dt>Émis le</dt><dd>{{ doc.created_at|date:"d/m/Y H:i" }}</dd>
+        {% for k, v in doc.payload.items %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+      </dl>
+    {% else %}
+      <h3 class="ko">✖ Document introuvable</h3>
+      <p>Ce code ne correspond à aucun document émis par l’établissement.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

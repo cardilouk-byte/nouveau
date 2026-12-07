@@ -8,11 +8,14 @@ Platfòm jesyon, achiv ak analiz lekòl ann Ayiti (Django), ak **site vitrine + 
     python manage.py makemigrations
     python manage.py migrate
     python manage.py createsuperuser
+    python manage.py seed_demo        # done demo (lekòl, klas, elèv, nòt, peman)
     python manage.py runserver
 
 - Site piblik: http://localhost:8000/
-- Panel administrasyon: http://localhost:8000/panel/website/ (mande kont staff)
-- Django admin: http://localhost:8000/admin/
+- Konnexion: http://localhost:8000/login/ (kont demo: `admin` / `demo1234`)
+- Tablo bò lekòl: http://localhost:8000/tableau/
+- API REST: http://localhost:8000/api/ · Admin: http://localhost:8000/admin/
+- Panel sit vitrine: http://localhost:8000/panel/website/ (mande kont staff)
 
 ## Règ fondamantal pwojè a
 1. **Yon onglet = yon paj endividyèl** ak pwòp URL l.
@@ -33,7 +36,23 @@ Platfòm jesyon, achiv ak analiz lekòl ann Ayiti (Django), ak **site vitrine + 
 - **Médiathèque** (/panel/website/media/), **SEO** (/panel/website/seo/)
 - **Version History**: chak modifikasyon sove yon vèsyon, rollback an 1 klik
 
-### Gestyon lekòl
+### Sistèm jesyon lekòl konplè (apps/ — SmartSchool)
+Tout modil lekòl la nan yon sèl bazdone, ak API REST (`/api/`), audit otomatik ak 7 wòl:
+
+| App | Kontni |
+|---|---|
+| `apps.accounts` | Itilizatè + wòl (admin, pwofesè, sekretè, kontab, paran, elèv, enspektè) |
+| `apps.core` | Idantite lekòl, ane akademik (klotur/pasaj), peryòd, jounal audit, estatistik, ekspò Excel/PDF |
+| `apps.academics` | Nivo, klas, matyè, pwofesè–matyè–koefisyan |
+| `apps.students` | Dosye elèv (matrikil oto), paran, enskripsyon, dokiman, bulletin PDF + QR (`/verify/<token>/`) |
+| `apps.grading` | Evalyasyon, nòt, mwayèn pondere, klasman, quiz |
+| `apps.attendance` | Apèl klas, reta, jistifikasyon, disiplin |
+| `apps.finance` | Kalite frè, frè pa elèv, peman, resi PDF, depans, bidjè, bilan |
+| `apps.ai` | Asistan lekti sèlman (elèv an risk, absans, bilan finansye) |
+
+Ansyen modil yo (`eleves`, `carnet`, `finances`) rete pou sit vitrine ak kanè eskòl la.
+
+### Gestyon lekòl (ansyen modil)
 - Elèv (dossye, rechèch), Carnet scolaire 3D + PDF + QR, Finans (**bulletin bloke jiskaske peman fini**), Notifications
 
 ### Sistèm

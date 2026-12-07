@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -21,7 +22,7 @@ class Paiement(models.Model):
     motif = models.CharField(max_length=200, default="Versement")
     numero_recu = models.CharField(max_length=40, unique=True)
     date = models.DateTimeField(auto_now_add=True)
-    enregistre_par = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL)
+    enregistre_par = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL)
 
     class Meta:
         ordering = ["-date"]

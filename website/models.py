@@ -16,7 +16,10 @@ class TemplateSite(models.Model):
     @classmethod
     def seed(cls):
         for t in TEMPLATES_BASE:
-            cls.objects.get_or_create(slug=t["slug"], defaults=t)
+            defaults = {k: v for k, v in t.items() if k not in ("slug", "primaire", "secondaire")}
+            defaults["couleur_primaire"] = t.get("primaire", cls._meta.get_field("couleur_primaire").default)
+            defaults["couleur_secondaire"] = t.get("secondaire", cls._meta.get_field("couleur_secondaire").default)
+            cls.objects.get_or_create(slug=t["slug"], defaults=defaults)
 
     def __str__(self):
         return self.nom

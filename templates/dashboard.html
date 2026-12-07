@@ -1,45 +1,121 @@
-{% extends "base.html" %}
-{% block title %}Tablo bò — Smart School Archive{% endblock %}
-{% block h1 %}Tablo bò jeneral{% endblock %}
-{% block content %}
-<div class="grid c4">
-  <div class="card"><div class="num">{{ nb_eleves }}</div><div class="lbl">Elèv enskri</div></div>
-  <div class="card"><div class="num">{{ nb_carnets }}</div><div class="lbl">Carnet kreye</div></div>
-  <div class="card"><div class="num">{{ ecole.nom|default:"—" }}</div><div class="lbl">Etablisman</div></div>
-  <div class="card"><div class="num">{{ ecole.devise|default:"…" }}</div><div class="lbl">Deviz lekòl la</div></div>
-</div>
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ school.name|default:"SmartSchool Archive" }}</title>
+<style>
+  :root { --bg:#0b1226; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); --txt:#e8edf9; --muted:#94a3c4;
+          --blue:#3b82f6; --violet:#8b5cf6; --green:#22c55e; --red:#ef4444; }
+  [data-theme="light"] { --bg:#f4f6fb; --panel:#fff; --line:#e2e8f0; --txt:#0f172a; --muted:#64748b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--txt); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:1.05rem; margin:0; flex:1; }
+  header a, header button { color:var(--txt); background:var(--panel); border:1px solid var(--line); padding:7px 12px;
+          border-radius:9px; text-decoration:none; font-size:.85rem; cursor:pointer; }
+  main { padding:20px; max-width:1200px; margin:auto; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; backdrop-filter:blur(10px); }
+  .kpi .v { font-size:1.9rem; font-weight:700; } .kpi .l { color:var(--muted); font-size:.85rem; }
+  h2 { font-size:.95rem; margin:0 0 10px; color:var(--muted); font-weight:600; }
+  .charts { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:14px; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; } td,th { padding:6px 4px; border-bottom:1px solid var(--line); text-align:left; }
+  .ai { border-color:var(--violet); } .ai input { width:100%; padding:10px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--txt); }
+  .ai button { margin-top:8px; background:var(--violet); color:#fff; border:0; padding:9px 14px; border-radius:9px; cursor:pointer; }
+  pre { white-space:pre-wrap; font-family:inherit; margin:10px 0 0; }
+  .links a { display:inline-block; margin:4px 8px 4px 0; color:var(--blue); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 {{ school.name|default:"SmartSchool Archive" }}</h1>
+  <span style="color:var(--muted);font-size:.85rem">{{ request.user.get_full_name|default:request.user.username }} · {{ request.user.get_role_display }}</span>
+  {% if request.user.is_staff %}<a href="/admin/">Administration</a>{% endif %}
+  <a href="/api/">API</a>
+  <button id="theme" type="button">🌓</button>
+  <form method="post" action="/logout/" style="margin:0">{% csrf_token %}<button type="submit">Déconnexion</button></form>
+</header>
+<main>
+{% if is_analyst %}
+  <div class="grid" id="kpis"></div>
+  <div class="charts">
+    <div class="card"><h2>Performance par cycle</h2><canvas id="cCycle"></canvas></div>
+    <div class="card"><h2>Répartition des présences</h2><canvas id="cAtt"></canvas></div>
+    <div class="card"><h2>Évolution par période</h2><canvas id="cEvo"></canvas></div>
+  </div>
+  <div class="charts">
+    <div class="card" id="finCard" style="display:none"><h2>Finances (HTG)</h2><div id="fin"></div></div>
+    <div class="card"><h2>Activité des enseignants</h2><table id="teachers"></table></div>
+    <div class="card"><h2>Exports</h2><div class="links">
+      <a href="/api/export/students/">Élèves (Excel)</a><a href="/api/export/grades/">Notes (Excel)</a>
+      <a href="/api/export/payments/">Paiements (Excel)</a><a href="/api/export/expenses/">Dépenses (Excel)</a>
+      <a href="/api/reports/summary-pdf/" target="_blank">Rapport (PDF)</a></div></div>
+    {% if role == "admin" or role == "inspector" %}
+    <div class="card ai"><h2>🤖 Assistant IA</h2>
+      <input id="q" placeholder="Ex: Quels sont les élèves en difficulté ?">
+      <button type="button" id="ask">Demander</button><pre id="answer"></pre></div>
+    {% endif %}
+  </div>
+{% endif %}
 
-<div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-  <div class="card">
-    <h2>⚡ Aksyon rapid</h2>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <a class="btn" href="{% url 'eleves:liste' %}">🎓 Wè elèv yo</a>
-      <a class="btn gold" href="/admin/carnet/carnet/add/">📔 Nouvo carnet</a>
-      <a class="btn green" href="/admin/finances/paiement/add/">💰 Nouvo peman</a>
-      <a class="btn" href="{% url 'notifications:liste' %}">🔔 Notifikasyon</a>
-    </div>
-  </div>
-  <div class="card">
-    <h2>🔔 Dènye notifikasyon</h2>
-    {% for n in user.notifications.all|slice:":4" %}
-      <p style="margin:9px 0;font-size:13.5px">
-        <a class="link" href="{% url 'notifications:marke_lu' n.pk %}">
-          {% if n.type_notif == 'PAIEMENT' %}💰{% elif n.type_notif == 'BULLETIN' %}📔{% else %}📣{% endif %}
-          {{ n.titre }}</a>
-        <br><span style="color:#5d6aa0">{{ n.cree_le|date:"d/m H:i" }}{% if not n.lu %} — <span class="ko">poko li</span>{% endif %}</span>
-      </p>
-    {% empty %}
-      <p style="color:#a9b2de">Pa gen notifikasyon.</p>
-    {% endfor %}
-  </div>
-  <div class="card">
-    <h2>ℹ️ Estati pwojè a</h2>
-    <p style="color:#a9b2de;font-size:13.5px;line-height:1.7">
-      Aktif: <span class="ok">Tablo bò</span>, <span class="ok">Elèv</span>, <span class="ok">Carnet 3D + PDF + QR</span>,
-      <span class="ok">Finans</span>, <span class="ok">Notifications</span>.<br>
-      Règ bulletin: <b>se lè peman an fini</b> ke paran an resevwa bulletin timoun nan.<br>
-      Pwochen faz: peryòd, nòt, presans, IA, audit.
-    </p>
-  </div>
-</div>
-{% endblock %}
+{% if children %}
+  <div class="card"><h2>Mes élèves</h2>
+  {% for c in children %}
+    <p><strong>{{ c.student.full_name }}</strong> — {{ c.enrollment.classroom.name|default:"non inscrit" }}
+    <span class="links"><a href="/api/students/{{ c.student.id }}/bulletin/">Bulletin (JSON)</a>
+    <a href="/api/students/{{ c.student.id }}/bulletin-pdf/" target="_blank">Bulletin (PDF)</a>
+    <a href="/api/grades/?student={{ c.student.id }}">Notes</a>
+    <a href="/api/attendance/?student={{ c.student.id }}">Présences</a></span></p>
+  {% endfor %}</div>
+{% endif %}
+
+{% if classes %}
+  <div class="card"><h2>Mes classes</h2>
+  {% for c in classes %}<p><strong>{{ c.name }}</strong> ({{ c.year }})
+    <span class="links"><a href="/api/evaluations/?class_subject__classroom={{ c.id }}">Évaluations</a>
+    <a href="/api/students/?enrollments__classroom={{ c.id }}">Élèves</a></span></p>{% endfor %}</div>
+{% endif %}
+</main>
+
+{% if is_analyst %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v => (v === null || v === undefined) ? "—" : v;
+function csrf(){ return document.cookie.split("; ").find(r=>r.startsWith("csrftoken="))?.split("=")[1] || ""; }
+$("#theme").onclick = () => { const r=document.documentElement; r.dataset.theme = r.dataset.theme==="dark"?"light":"dark"; };
+
+fetch("/api/dashboard/stats/").then(r => r.json()).then(d => {
+  if (!d.year) { $("#kpis").innerHTML = '<div class="card">'+(d.message||"Aucune donnée")+'</div>'; return; }
+  const k = d.kpis || {};
+  const items = [["Élèves inscrits",k.students],["Enseignants",k.teachers],["Taux de réussite",fmt(k.success_rate)+"%"],
+                 ["Moyenne générale",fmt(k.average)+"%"],["Ponctualité",fmt(k.punctuality)+"%"]];
+  $("#kpis").innerHTML = items.map(i=>`<div class="card kpi"><div class="v">${i[1] ?? "—"}</div><div class="l">${i[0]}</div></div>`).join("");
+  if (typeof Chart === "undefined") return;   // hors connexion : Chart.js non chargé
+  const opts = {scales:{y:{min:0,max:100}},plugins:{legend:{display:false}}};
+  new Chart($("#cCycle"),{type:"bar",data:{labels:(d.performance_by_cycle||[]).map(x=>x.label),datasets:[{data:(d.performance_by_cycle||[]).map(x=>x.average),backgroundColor:"#3b82f6"}]},options:opts});
+  new Chart($("#cEvo"),{type:"line",data:{labels:(d.evolution_by_period||[]).map(x=>x.label),datasets:[{data:(d.evolution_by_period||[]).map(x=>x.average),borderColor:"#8b5cf6",tension:.35}]},options:opts});
+  const a = d.attendance_distribution || {};
+  new Chart($("#cAtt"),{type:"doughnut",data:{labels:["Présents","Absents","Retards"],datasets:[{data:[a.present||0,a.absent||0,a.late||0],backgroundColor:["#22c55e","#ef4444","#f59e0b"]}]}});
+  if (d.finance) {
+    const f = d.finance; $("#finCard").style.display = "";
+    $("#fin").innerHTML = `<table><tr><td>Recettes</td><td>${f.income_total.toFixed(2)}</td></tr><tr><td>Dépenses</td><td>${f.expenses_total.toFixed(2)}</td></tr>
+      <tr><td>Solde</td><td>${f.balance.toFixed(2)}</td></tr><tr><td>Dettes en cours</td><td>${(f.outstanding_debts||0).toFixed(2)}</td></tr></table>`;
+  }
+  $("#teachers").innerHTML = "<tr><th>Enseignant</th><th>Évals</th><th>Publiées</th><th>En attente</th></tr>" +
+    (d.teachers_activity||[]).map(t=>`<tr><td>${esc(t.teacher)}</td><td>${t.evaluations}</td><td>${t.published}</td><td>${t.pending}</td></tr>`).join("");
+});
+
+const ask = $("#ask");
+if (ask) ask.onclick = async () => {
+  const out = $("#answer"); out.textContent = "…";
+  const r = await fetch("/api/ai/ask/", {method:"POST", headers:{"Content-Type":"application/json","X-CSRFToken":csrf()},
+                                         body: JSON.stringify({question: $("#q").value})});
+  const j = await r.json(); out.textContent = j.answer || JSON.stringify(j);
+};
+</script>
+{% endif %}
+</body>
+</html>

@@ -70,7 +70,7 @@
     <div class="brand">Smart School<small>ARCHIVE — PANEL</small></div>
     <div class="grp">Général</div>
     <nav class="nav">
-      <a href="{% url 'core:dashboard' %}">📊 <span>Tableau de bord</span></a>
+      <a href="{% url 'dashboard' %}">📊 <span>Tableau de bord</span></a>
     </nav>
     <div class="grp">Site vitrine</div>
     <nav class="nav">
@@ -84,7 +84,7 @@
       <a href="{% url 'website:design' %}" {% if page_active == 'design' %}class="active"{% endif %}>🎨 <span>Design System</span></a>
       <a href="{% url 'website:media' %}" {% if page_active == 'media' %}class="active"{% endif %}>🖼️ <span>Médiathèque</span></a>
       <a href="{% url 'website:seo' %}" {% if page_active == 'seo' %}class="active"{% endif %}>🔍 <span>SEO</span></a>
-      <a href="{% url 'website:versions' pk=1 %}" style="opacity:.55" title="Chak paj gen pwòp vèsyon li">🕘 <span>Historique des versions</span></a>
+      <a href="{% url 'website:versions' page_pk=1 %}" style="opacity:.55" title="Chak paj gen pwòp vèsyon li">🕘 <span>Historique des versions</span></a>
     </nav>
     <div class="grp">Sauvegarde & système</div>
     <nav class="nav">
@@ -98,8 +98,10 @@
     </nav>
     <div class="grp">Gestion scolaire</div>
     <nav class="nav">
-      <a href="{% url 'eleves:liste' %}">🎓 <span>Élèves</span></a>
-      <a href="/admin/finances/">💰 <span>Finances</span></a>
+      <a href="{% url 'dashboard' %}">📊 <span>Tableau de bord scolaire</span></a>
+      <a href="/admin/students/student/">🎓 <span>Élèves</span></a>
+      <a href="/admin/finance/">💰 <span>Finances</span></a>
+      <a href="{% url 'eleves:liste' %}">🗂️ <span>Ancienne liste élèves</span></a>
       <a href="/admin/">🗄️ <span>Administration Django</span></a>
     </nav>
   </aside>
