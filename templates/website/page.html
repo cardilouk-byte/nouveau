@@ -2,13 +2,14 @@
 {% block title %}{{ page.meta_titre|default:page.titre }} — {{ header.nom_site }}{% endblock %}
 {% block content %}
 {% if preview %}
-  <div style="background:#f59e0b;color:#111;padding:10px;text-align:center;font-weight:700">
-    👁️ Mode Preview — paj sa a poko pibliye
-  </div>
+  <div class="preview-bar">👁️ Mode Preview — paj sa a poko pibliye</div>
 {% endif %}
 {% for s in page.sections.all %}
   {% if s.visible %}
-    {% include s.template_name %}
+    <div class="sec-wrap" data-reveal="{{ s.animation.type|default:'slide' }}"
+         style="--dur:{{ s.animation.duree|default:900 }}ms;--delay:{{ s.animation.delai|default:0 }}ms">
+      {% include s.template_name %}
+    </div>
   {% endif %}
 {% endfor %}
 {% endblock %}

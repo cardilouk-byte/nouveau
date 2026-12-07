@@ -1,12 +1,19 @@
-<section>
-  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:22px;text-align:center">{{ s.titre }}</h2>{% endif %}
-  <div class="grille">
+<section class="sec" id="fonctionnalites">
+  {% if s.titre or s.config.sous_titre %}
+    <div class="sec-head">
+      {% if s.config.eyebrow %}<p class="eyebrow">{{ s.config.eyebrow }}</p>{% endif %}
+      {% if s.titre %}<h2 class="sec-title">{{ s.titre }}</h2>{% endif %}
+      {% if s.config.sous_titre %}<p class="sec-lead">{{ s.config.sous_titre }}</p>{% endif %}
+    </div>
+  {% endif %}
+  <div class="canvas">
     {% for item in s.config.items %}
-      <div class="carte">
-        <div style="font-size:34px">{{ item.icone|default:"✦" }}</div>
-        <h3 style="margin:10px 0 6px">{{ item.titre }}</h3>
-        <p style="opacity:.75;font-size:14.5px;line-height:1.6">{{ item.texte }}</p>
-      </div>
+      <article class="card{% if forloop.first %} wide{% endif %}" data-reveal="slide" style="--delay:{{ forloop.counter0 }}00ms">
+        <span class="card-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div class="card-ico">{{ item.icone|default:"✦" }}</div>
+        <h3>{{ item.titre }}</h3>
+        <p>{{ item.texte }}</p>
+      </article>
     {% endfor %}
   </div>
 </section>

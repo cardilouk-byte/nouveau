@@ -8,6 +8,7 @@ from django.utils.text import slugify
 from audit.services import tracer
 from .models import (DesignSystem, FooterConfig, HeaderConfig, MediaItem,
                      SitePage, SiteSection, TemplateSite, VersionPage)
+from .seed_vitrine import assurer_site_par_defaut
 from .services import style_vars
 
 
@@ -17,6 +18,8 @@ def page_publique(request, slug=None):
     if slug is None:
         page = SitePage.objects.filter(statut="PUBLIE", ordre=0).first() or \
                SitePage.objects.filter(statut="PUBLIE").first()
+        if page is None:
+            page = assurer_site_par_defaut()
     else:
         page = get_object_or_404(SitePage, slug=slug, statut="PUBLIE")
     pages_menu = SitePage.objects.filter(statut="PUBLIE", visible_menu=True)
@@ -129,6 +132,11 @@ def section_ajouter(request, page_pk):
             "TEXTE": {"texte": "Ekri kontni ou la..."},
             "CARTES": {"items": [{"titre": "Gestion", "texte": "...", "icone": "📚"}]},
             "STATS": {"items": [{"chiffre": "1250", "label": "Élèves"}]},
+            "SLIDER": {"hauteur": "80vh", "delai": 6000, "slides": [
+                {"eyebrow": "Diaporama", "titre": "Votre premier diaporama",
+                 "texte": "Modifiez ce texte dans le builder.", "bouton_label": "En savoir plus",
+                 "bouton_url": "#"},
+            ]},
             "CTA": {"titre": "Demander une démo", "bouton_label": "Contact", "bouton_url": "#"},
         }
         VersionPage.capturer(page, request.user, "Ajoute seksyon " + type_s)

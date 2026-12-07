@@ -1,6 +1,9 @@
-<section style="background:linear-gradient(90deg,var(--secondaire),var(--primaire));color:#fff;
-  max-width:none;text-align:center;border-radius:var(--arrondi);margin:20px 5%">
-  <h2 style="font-size:32px">{{ s.config.titre }}</h2>
-  {% if s.config.sous_titre %}<p style="opacity:.9;margin:10px 0 22px">{{ s.config.sous_titre }}</p>{% endif %}
-  <a class="btn" style="background:#fff;color:var(--primaire)" href="{{ s.config.bouton_url }}">{{ s.config.bouton_label }}</a>
+<section class="sec-cta">
+  <div class="cta-panel" data-reveal="zoom">
+    <h2>{{ s.config.titre|default:s.titre|default:"Prêt à moderniser votre école ?" }}</h2>
+    {% if s.config.sous_titre %}<p>{{ s.config.sous_titre }}</p>{% endif %}
+    {% if s.config.bouton_label %}
+      <a class="btn" href="{{ s.config.bouton_url|default:'#' }}">{{ s.config.bouton_label }}</a>
+    {% endif %}
+  </div>
 </section>

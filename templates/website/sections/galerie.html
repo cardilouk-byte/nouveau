@@ -1,10 +1,15 @@
-<section>
-  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:22px;text-align:center">{{ s.titre }}</h2>{% endif %}
-  <div class="grille">
+<section class="sec">
+  {% if s.titre %}
+    <div class="sec-head">
+      <h2 class="sec-title">{{ s.titre }}</h2>
+      {% if s.config.sous_titre %}<p class="sec-lead">{{ s.config.sous_titre }}</p>{% endif %}
+    </div>
+  {% endif %}
+  <div class="galerie">
     {% for img in s.config.items %}
-      <div class="carte" style="padding:0;overflow:hidden">
-        <img src="{{ img.url }}" alt="{{ img.titre }}" style="width:100%;height:220px;object-fit:cover;display:block">
-      </div>
+      <figure data-reveal="zoom" style="--delay:{{ forloop.counter0 }}80ms">
+        <img src="{{ img.url }}" alt="{{ img.titre }}" loading="lazy" data-parallax="0.04">
+      </figure>
     {% endfor %}
   </div>
 </section>

@@ -1,9 +1,9 @@
-<section style="background:var(--primaire);color:#fff;max-width:none;border-radius:var(--arrondi);margin:20px 5%">
-  <div class="grille" style="text-align:center;padding:10px 0">
+<section class="sec-stats" id="modules">
+  <div class="stats">
     {% for item in s.config.items %}
-      <div class="stat">
-        <div class="chiffre" style="color:var(--secondaire)">{{ item.chiffre }}</div>
-        <div style="opacity:.85">{{ item.label }}</div>
+      <div class="stat" data-reveal="slide" style="--delay:{{ forloop.counter0 }}20ms">
+        <div class="chiffre" data-count="{{ item.chiffre }}" data-suffix="{{ item.suffix }}">{{ item.chiffre }}{{ item.suffix }}</div>
+        <div class="label">{{ item.label }}</div>
       </div>
     {% endfor %}
   </div>

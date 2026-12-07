@@ -119,11 +119,13 @@ class DesignSystem(models.Model):
     def charger(cls):
         obj, created = cls.objects.get_or_create(pk=1, defaults={
             "config": {
-                "couleur_primaire": "#1a2a6c", "couleur_secondaire": "#b8860b",
-                "couleur_fond": "#ffffff", "couleur_texte": "#111827",
-                "police_titres": "Georgia, serif", "police_texte": "'Segoe UI', sans-serif",
-                "taille_base": "16px", "arrondi": "16px", "ombre": "0 10px 30px rgba(0,0,0,.12)",
-                "espacement": "24px", "largeur_max": "1200px", "mode_sombre": False,
+                "couleur_primaire": "#0F172A", "couleur_secondaire": "#2563EB",
+                "couleur_fond": "#FCFCFD", "couleur_texte": "#0F172A",
+                "police_titres": "'Inter','Segoe UI',system-ui,sans-serif",
+                "police_texte": "'Inter','Segoe UI',system-ui,sans-serif",
+                "taille_base": "18px", "arrondi": "18px",
+                "ombre": "0 20px 50px -30px rgba(15,23,42,.45)",
+                "espacement": "24px", "largeur_max": "1400px", "mode_sombre": False,
             }})
         if created:
             cls.objects.exclude(pk=obj.pk).update(actif=False)

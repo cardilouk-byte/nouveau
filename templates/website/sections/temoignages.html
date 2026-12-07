@@ -1,11 +1,24 @@
-<section>
-  {% if s.titre %}<h2 style="color:var(--primaire);margin-bottom:22px;text-align:center">{{ s.titre }}</h2>{% endif %}
-  <div class="grille">
+<section class="sec" id="temoignages">
+  {% if s.titre or s.config.sous_titre %}
+    <div class="sec-head center">
+      {% if s.config.eyebrow %}<p class="eyebrow">{{ s.config.eyebrow }}</p>{% endif %}
+      {% if s.titre %}<h2 class="sec-title">{{ s.titre }}</h2>{% endif %}
+      {% if s.config.sous_titre %}<p class="sec-lead">{{ s.config.sous_titre }}</p>{% endif %}
+    </div>
+  {% endif %}
+  <div class="quotes">
     {% for t in s.config.items %}
-      <div class="carte" style="font-style:italic">
-        <p>“{{ t.texte }}”</p>
-        <p style="margin-top:12px;font-weight:700;font-style:normal">— {{ t.auteur }}{% if t.ecole %}, {{ t.ecole }}{% endif %}</p>
-      </div>
+      <figure class="quote" data-reveal="slide" style="--delay:{{ forloop.counter0 }}50ms">
+        <div class="mark" aria-hidden="true">“</div>
+        <blockquote><p>{{ t.texte }}</p></blockquote>
+        <footer>
+          <span class="avatar">{{ t.auteur|slice:":1" }}</span>
+          <div>
+            <strong>{{ t.auteur }}</strong>
+            {% if t.ecole %}<span>{{ t.ecole }}</span>{% endif %}
+          </div>
+        </footer>
+      </figure>
     {% endfor %}
   </div>
 </section>

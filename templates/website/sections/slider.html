@@ -1,27 +1,113 @@
-<section style="max-width:none;padding:0">
-  <div id="ssa-slider" style="position:relative;min-height:380px;overflow:hidden">
+{% if s.config.slides %}
+<section class="sec-slider plein" data-slider
+         style="--slider-h:{{ s.config.hauteur|default:'92vh' }};--slide-delay:{{ s.config.delai|default:6500 }}ms">
+  <div class="slider-stage">
     {% for slide in s.config.slides %}
-      <div class="ssa-slide" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-        text-align:center;color:#fff;padding:24px;
-        background:linear-gradient(120deg, var(--primaire), var(--secondaire));
-        {% if slide.image %}background:url('{{ slide.image }}') center/cover;{% endif %}
-        {% if forloop.first %}opacity:1{% else %}opacity:0;transition:opacity 1s{% endif %}">
-        <div>
-          <h2 style="font-size:40px">{{ slide.titre }}</h2>
-          {% if slide.texte %}<p style="font-size:19px;opacity:.9;margin-top:10px">{{ slide.texte }}</p>{% endif %}
-          {% if slide.bouton_url %}<a class="btn" style="margin-top:18px" href="{{ slide.bouton_url }}">{{ slide.bouton_label|default:"Voir" }}</a>{% endif %}
+      <article class="slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.counter0 }}">
+        <div class="slide-bg"{% if slide.image %} style="background-image:url('{{ slide.image }}')"{% endif %}></div>
+        <div class="slide-veil"></div>
+        <div class="slide-body">
+          <p class="eyebrow">{{ slide.eyebrow|default:s.titre|default:"Smart School Archive" }}</p>
+          <h2 class="slide-title">{{ slide.titre }}</h2>
+          {% if slide.texte %}<p class="slide-text">{{ slide.texte }}</p>{% endif %}
+          {% if slide.bouton_label or slide.bouton_url %}
+            <a class="btn" href="{{ slide.bouton_url|default:'#' }}">{{ slide.bouton_label|default:"Découvrir" }}</a>
+          {% endif %}
         </div>
-      </div>
+      </article>
     {% endfor %}
   </div>
+
+  <div class="slider-ui">
+    <span class="sl-count"><b class="sl-current">01</b> / <b class="sl-total">{{ s.config.slides|length }}</b></span>
+    <div class="sl-dots">
+      {% for slide in s.config.slides %}
+        <button class="sl-dot{% if forloop.first %} is-active{% endif %}" type="button"
+                data-goto="{{ forloop.counter0 }}" aria-label="Diapositive {{ forloop.counter }}"><i></i></button>
+      {% endfor %}
+    </div>
+    <div class="sl-nav">
+      <button class="sl-btn" type="button" data-prev aria-label="Diapositive précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="sl-btn" type="button" data-next aria-label="Diapositive suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
 </section>
+
 <script>
   (function(){
-    var slides = document.querySelectorAll('.ssa-slide'), i = 0;
-    if (slides.length < 2) return;
-    setInterval(function(){
-      slides[i].style.opacity = 0; i = (i + 1) % slides.length;
-      slides[i].style.opacity = 1;
-    }, 4000);
+    function init(){
+    document.querySelectorAll('[data-slider]').forEach(function(box){
+      var slides = Array.prototype.slice.call(box.querySelectorAll('.slide'));
+      if(slides.length < 1) return;
+      var dots = Array.prototype.slice.call(box.querySelectorAll('.sl-dot'));
+      var cur = box.querySelector('.sl-current');
+      var tot = box.querySelector('.sl-total');
+      var delay = parseInt(getComputedStyle(box).getPropertyValue('--slide-delay'), 10) || 6500;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var index = 0, timer = null;
+
+      function pad(n){ return (n < 10 ? '0' : '') + n; }
+      function paintDots(){
+        dots.forEach(function(d, k){
+          d.classList.remove('is-active');
+          if(k === index){ void d.offsetWidth; d.classList.add('is-active'); }
+        });
+        if(cur) cur.textContent = pad(index + 1);
+        if(tot) tot.textContent = pad(slides.length);
+      }
+      function show(n){
+        if(slides.length < 2) return;
+        var next = (n + slides.length) % slides.length;
+        if(next === index) return;
+        var old = slides[index];
+        old.classList.remove('is-active');
+        old.classList.add('is-prev');
+        setTimeout(function(){ old.classList.remove('is-prev'); }, 1600);
+        slides[next].classList.add('is-active');
+        index = next;
+        paintDots();
+        var title = slides[index].querySelector('.slide-title');
+        if(window.SSA && !reduce) window.SSA.revealSplit(title);
+      }
+      function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+      function play(){ stop(); if(slides.length > 1 && !reduce) timer = setInterval(function(){ show(index + 1); }, delay); }
+
+      box.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click', function(){ show(index + 1); play(); }); });
+      box.querySelectorAll('[data-prev]').forEach(function(b){ b.addEventListener('click', function(){ show(index - 1); play(); }); });
+      dots.forEach(function(d){ d.addEventListener('click', function(){ show(parseInt(d.dataset.goto, 10)); play(); }); });
+
+      box.addEventListener('mouseenter', stop);
+      box.addEventListener('mouseleave', play);
+      box.setAttribute('tabindex', '0');
+      box.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight'){ show(index + 1); play(); }
+        if(e.key === 'ArrowLeft'){ show(index - 1); play(); }
+      });
+
+      var sx = 0, sy = 0;
+      box.addEventListener('touchstart', function(e){
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, {passive:true});
+      box.addEventListener('touchend', function(e){
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)){ show(index + (dx < 0 ? 1 : -1)); play(); }
+      }, {passive:true});
+
+      paintDots();
+      if(!reduce){
+        var first = slides[0].querySelector('.slide-title');
+        if(window.SSA) window.SSA.revealSplit(first);
+      }
+      play();
+    });
+    }
+    if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
+    else { init(); }
   })();
 </script>
+{% endif %}
